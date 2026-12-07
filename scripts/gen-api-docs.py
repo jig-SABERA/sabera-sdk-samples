@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """docs/api 配下の API リファレンス雛形を生成する。
 
-シグネチャは SDK 1.1.4 の公開 API に合わせたもの。
+シグネチャは SDK 1.2.0 の公開 API に合わせたもの。
 SDK のバージョンを上げてメソッドが増減したら SPEC を更新して再実行する。
 
 既存ファイルは上書きしない（人間が書いた本文を守るため）。--force で上書き。
@@ -56,6 +56,11 @@ SPEC = [
                 summary="最後に接続したデバイスIDの保存先を差し込む。"
                         "差し込まないと再接続でデバイス選択からやり直しになる。",
             ),
+            m("setRequestPairingOnConnect", "fun setRequestPairingOnConnect(enabled: Boolean)",
+              [("enabled", "Boolean", "ペアリングを要求するときは true")],
+              summary="Android で未ペアリングのグラスに接続するとき、SDK からペアリングを要求するかを設定する。",
+              note="既定は true。false にして未ペアリングのグラスへ接続すると通信は暗号化されない。"
+                   "次の接続から反映される。iOS では何もしない。"),
         ],
     },
     {
@@ -188,6 +193,10 @@ SPEC = [
               [("page", "Byte"), ("content", "String")]),
             m("cancelPendingPackets", "suspend fun cancelPendingPackets()"),
             m("reboot", "suspend fun reboot()"),
+            m("sendCommandAndAwaitWrite", "suspend fun sendCommandAndAwaitWrite(command: ByteArray): Boolean",
+              [("command", "ByteArray", "送るコマンド")], returns="Boolean",
+              summary="SDK のクライアントでは送信キューの順番を待ち、BLE の書き込み結果を返す。",
+              related=["sendCommand"]),
         ],
     },
     {
@@ -626,6 +635,64 @@ SPEC = [
                       "接続すると SDK が一度状態を要求するので、購読するだけでよい。"
                       "再取得する場合は requestSystemStatus を呼ぶ。",
               related=["requestSystemStatus", "charging"]),
+            m("requestHomeLayout", "fun requestHomeLayout()",
+              summary="グラスのホーム画面の配置を問い合わせる。応答は homeLayout に流れる。",
+              note="ファームウェアの FEATURE_VERSION 1.5.0 以上が必要。編集前に応答を確認する。",
+              related=["homeLayout", "sendHomeLayout"]),
+            m("homeLayout", "val homeLayout: SharedFlow<PacketCommandUtils.Response.HomeLayout>",
+              returns="SharedFlow<PacketCommandUtils.Response.HomeLayout>",
+              summary="問い合わせや配置の変更に対して、グラスから返ったホーム画面の状態を購読する。",
+              related=["requestHomeLayout", "sendHomeLayout"]),
+            m("sendHomeLayout", "fun sendHomeLayout(placements: List<PacketCommandUtils.HomeLayoutKey.Placement>)",
+              [("placements", "List<PacketCommandUtils.HomeLayoutKey.Placement>", "要素の位置と表示状態")],
+              summary="ホーム画面の要素の位置と表示状態を更新する。配置は再接続後も残る。",
+              note="requestHomeLayout に応答があることを先に確認し、座標を 576 × 360 の範囲に収める。",
+              related=["requestHomeLayout", "resetHomeLayout"]),
+            m("resetHomeLayout", "fun resetHomeLayout()",
+              summary="ホーム画面の配置を既定に戻し、追加したコンテンツを消す。",
+              related=["clearHomeLayoutContent"]),
+            m("clearHomeLayoutContent", "fun clearHomeLayoutContent()",
+              summary="ホーム画面に追加した画像・テキスト・アニメーションを消す。配置は保つ。",
+              related=["resetHomeLayout"]),
+            m("sendHomeLayoutImage", "fun sendHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height: Int, grayscale: ByteArray)",
+              [("id", "Int", "画像の ID。0〜7"), ("x", "Int"), ("y", "Int"), ("width", "Int"), ("height", "Int"),
+               ("grayscale", "ByteArray", "1 画素 1 バイトのグレースケール画像")],
+              summary="ホーム画面の要素の背面に画像を表示する。同じ ID の画像は差し替わる。",
+              note="画像は再起動や BLE の再接続で消える。",
+              related=["transferHomeLayoutImage", "removeHomeLayoutImage"]),
+            m("transferHomeLayoutImage",
+              "suspend fun transferHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height: Int, grayscale: ByteArray): Boolean",
+              [("id", "Int"), ("x", "Int"), ("y", "Int"), ("width", "Int"), ("height", "Int"), ("grayscale", "ByteArray")],
+              returns="Boolean",
+              summary="ホーム画面の画像を転送し、全チャンクの書き込みに成功すると true を返す。",
+              related=["sendHomeLayoutImage"]),
+            m("removeHomeLayoutImage", "fun removeHomeLayoutImage(id: Int)", [("id", "Int", "消す画像の ID")],
+              summary="ホーム画面から指定した画像を消す。", related=["sendHomeLayoutImage"]),
+            m("sendHomeLayoutText",
+              "fun sendHomeLayoutText(id: Int, font: PacketCommandUtils.HomeLayoutKey.TextFont, x: Int, y: Int, width: Int, height: Int, text: String)",
+              [("id", "Int", "テキストの ID。0〜7"), ("font", "PacketCommandUtils.HomeLayoutKey.TextFont"),
+               ("x", "Int"), ("y", "Int"), ("width", "Int"), ("height", "Int"), ("text", "String")],
+              summary="ホーム画面の要素の前面に白文字を置く。テキストは指定した矩形内で折り返す。",
+              note="本文を含めて約 190 バイトまで。テキストは再起動や BLE の再接続で消える。",
+              related=["removeHomeLayoutText"]),
+            m("removeHomeLayoutText", "fun removeHomeLayoutText(id: Int)", [("id", "Int", "消すテキストの ID")],
+              summary="ホーム画面から指定したテキストを消す。", related=["sendHomeLayoutText"]),
+            m("startHomeLayoutAnimation", "fun startHomeLayoutAnimation(x: Int, y: Int, width: Int, height: Int, intervalMs: Int)",
+              [("x", "Int"), ("y", "Int"), ("width", "Int"), ("height", "Int"), ("intervalMs", "Int", "フレームの表示時間")],
+              summary="ホーム画面でアニメーションを再生する位置、寸法、間隔を指定する。",
+              note="再生用のバッファを他の画面と共用するため、ホームを離れる前に停止する。",
+              related=["sendHomeLayoutAnimationFrame", "stopHomeLayoutAnimation"]),
+            m("sendHomeLayoutAnimationFrame",
+              "suspend fun sendHomeLayoutAnimationFrame(width: Int, height: Int, grayscale: ByteArray, "
+              "intervalMs: Int, maxBusyRetries: Int = CommandManager.DEFAULT_HOME_LAYOUT_BUSY_RETRIES): CommandManager.HomeLayoutFrameResult",
+              [("width", "Int"), ("height", "Int"), ("grayscale", "ByteArray"), ("intervalMs", "Int"), ("maxBusyRetries", "Int")],
+              returns="CommandManager.HomeLayoutFrameResult",
+              summary="ホーム画面にアニメーションのフレームを送り、受け取り結果を返す。",
+              note="グラスが BUSY を返す間は指定間隔を空けて再送し、上限に達すると BUSY を返す。",
+              related=["startHomeLayoutAnimation", "stopHomeLayoutAnimation"]),
+            m("stopHomeLayoutAnimation", "fun stopHomeLayoutAnimation()",
+              summary="ホーム画面のアニメーションを止め、再生用のバッファを解放する。",
+              related=["startHomeLayoutAnimation"]),
         ],
     },
     {

@@ -14,3 +14,4 @@ SDK 全体の初期設定を行うシングルトン。`Application.onCreate()` 
 | [setLogger](set-logger.md) | `fun setLogger(sink: (tag: String, message: String) -> Unit)` |
 | [setProd](set-prod.md) | `fun setProd(isProd: Boolean)` |
 | [setDevicePersistence](set-device-persistence.md) | `fun setDevicePersistence(persistence: SdkDevicePersistence)` |
+| [setRequestPairingOnConnect](set-request-pairing-on-connect.md) | `fun setRequestPairingOnConnect(enabled: Boolean)` |
