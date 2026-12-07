@@ -22,3 +22,4 @@ has_children: true
 | [sendText](send-text.md) | `suspend fun sendText(page: Byte, content: String)` |
 | [cancelPendingPackets](cancel-pending-packets.md) | `suspend fun cancelPendingPackets()` |
 | [reboot](reboot.md) | `suspend fun reboot()` |
+| [sendCommandAndAwaitWrite](send-command-and-await-write.md) | `suspend fun sendCommandAndAwaitWrite(command: ByteArray): Boolean` |

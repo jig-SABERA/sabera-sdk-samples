@@ -79,3 +79,16 @@ has_children: true
 | [syncWeather](sync-weather.md) | `fun syncWeather(type: CommandManager.WeatherType, value: Int)` |
 | [requestSystemStatus](request-system-status.md) | `fun requestSystemStatus()` |
 | [batteryLevel](battery-level.md) | `val batteryLevel: StateFlow<Int?>` |
+| [requestHomeLayout](request-home-layout.md) | `fun requestHomeLayout()` |
+| [homeLayout](home-layout.md) | `val homeLayout: SharedFlow<PacketCommandUtils.Response.HomeLayout>` |
+| [sendHomeLayout](send-home-layout.md) | `fun sendHomeLayout(placements: List<PacketCommandUtils.HomeLayoutKey.Placement>)` |
+| [resetHomeLayout](reset-home-layout.md) | `fun resetHomeLayout()` |
+| [clearHomeLayoutContent](clear-home-layout-content.md) | `fun clearHomeLayoutContent()` |
+| [sendHomeLayoutImage](send-home-layout-image.md) | `fun sendHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height: Int, grayscale: ByteArray)` |
+| [transferHomeLayoutImage](transfer-home-layout-image.md) | `suspend fun transferHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height: Int, grayscale: ByteArray): Boolean` |
+| [removeHomeLayoutImage](remove-home-layout-image.md) | `fun removeHomeLayoutImage(id: Int)` |
+| [sendHomeLayoutText](send-home-layout-text.md) | `fun sendHomeLayoutText(id: Int, font: PacketCommandUtils.HomeLayoutKey.TextFont, x: Int, y: Int, width: Int, height: Int, text: String)` |
+| [removeHomeLayoutText](remove-home-layout-text.md) | `fun removeHomeLayoutText(id: Int)` |
+| [startHomeLayoutAnimation](start-home-layout-animation.md) | `fun startHomeLayoutAnimation(x: Int, y: Int, width: Int, height: Int, intervalMs: Int)` |
+| [sendHomeLayoutAnimationFrame](send-home-layout-animation-frame.md) | `suspend fun sendHomeLayoutAnimationFrame(width: Int, height: Int, grayscale: ByteArray, intervalMs: Int, maxBusyRetries: Int = CommandManager.DEFAULT_HOME_LAYOUT_BUSY_RETRIES): CommandManager.HomeLayoutFrameResult` |
+| [stopHomeLayoutAnimation](stop-home-layout-animation.md) | `fun stopHomeLayoutAnimation()` |
