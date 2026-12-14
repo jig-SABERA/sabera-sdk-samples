@@ -22,7 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SNIPPET_SRC = ROOT / "samples/kmp/snippets/src/main/kotlin"
-DOCS_DIRS = (ROOT / "docs/api", ROOT / "docs/guides", ROOT / "docs/pages")
+DOCS_DIRS = (ROOT / "docs/api", ROOT / "docs/pages")
 
 SNIPPET_RE = re.compile(
     r"^[ \t]*// #snippet[ \t]+(?P<id>\S+)[ \t]*\n(?P<body>.*?)^[ \t]*// #endsnippet[ \t]*$",

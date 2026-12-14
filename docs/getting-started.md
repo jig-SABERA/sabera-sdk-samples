@@ -138,7 +138,7 @@ class MainActivity : AppCompatActivity() {
 
 | やりたいこと           | 参照先                                                            |
 | ---------------------- | ----------------------------------------------------------------- |
-| 公式アプリとSDKアプリを切り替える | [接続の切り替え](guides/connection-handoff.md) |
+| SDKアプリから公式アプリへ接続を切り替える | [SDKアプリから公式アプリへ接続を切り替える](guides/connection-handoff.md) |
 | 既存のページを開く     | [ページごとの使い方](pages/)                                      |
 | 画像を表示する         | [画像表示](pages/image.md)                                      |
 | UIを自由に配置する     | [自由配置キャンバス](pages/canvas.md)                           |

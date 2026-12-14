@@ -23,7 +23,7 @@ nav_order: 9
 | `docs/_sass/custom/custom.scss` | 前後リンクと配色切り替えボタンの見た目 |
 | `docs/_includes/` | head / ヘッダ / フッタへの差し込み |
 | `scripts/gen-api-docs.py` | API ページの雛形を書き出す |
-| `scripts/sync-snippets.py` | コード例を Kotlin から `docs/api/**`、`docs/pages/**`、`docs/guides/**` へ写す |
+| `scripts/sync-snippets.py` | コード例を Kotlin から `docs/api/**` と `docs/pages/**` へ写す |
 | `samples/kmp/snippets/` | コード例の出処。コンパイルと ktlint を通る |
 
 PR と `main` への push で Actions がドキュメントのビルドを検証する。
@@ -115,7 +115,7 @@ Markdown 側の貼り先は雛形が用意している。
 python3 scripts/sync-snippets.py
 ```
 
-マーカー間が ` ```kotlin ` ブロックに置き換わる。写す先は `docs/api/**`、`docs/pages/**`、`docs/guides/**`。id が一致するスニペットが無いページは
+マーカー間が ` ```kotlin ` ブロックに置き換わる。写す先は `docs/api/**` と `docs/pages/**`。id が一致するスニペットが無いページは
 そのまま残る。1つのスニペットを複数ページに貼りたいときは、貼り先の id を揃える。
 
 Jekyll の `include` を使わずページに直接書き込んでいるのは、GitHub 上で `.md` を読んだときにも

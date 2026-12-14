@@ -38,6 +38,6 @@ val paused = manager.pauseConnection(glassClient = client)
 
 ## 関連
 
-- [公式アプリとSDKアプリの接続を切り替える](../../guides/connection-handoff.md)
+- [SDKアプリから公式アプリへ接続を切り替える](../../guides/connection-handoff.md)
 - [resumeConnection](resume-connection.md)
 - [isConnectionPaused](is-connection-paused.md)
