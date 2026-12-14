@@ -29,6 +29,7 @@ val requested = manager.resumeConnection()
 
 ## 関連
 
+- [公式アプリとSDKアプリの接続を切り替える](../../guides/connection-handoff.md)
 - [pauseConnection](pause-connection.md)
 - [isConnectionPaused](is-connection-paused.md)
 - [connectedDevice](connected-device.md)
