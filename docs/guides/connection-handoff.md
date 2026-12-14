@@ -5,6 +5,8 @@ nav_order: 3
 
 # SDKアプリから公式アプリへ接続を切り替える
 
+公式アプリと接続済みの場合は、設定>端末情報>ペアリングを解除するから、一度接続を解除します。
+
 1. SDKアプリでSABERAに接続します。
 2. SDKアプリで接続中の `GlassClient` を渡して `GlassManager.pauseConnection(glassClient)` を呼び、ペアリングモードにします。
 3. 公式アプリで同じSABERAに接続します。
