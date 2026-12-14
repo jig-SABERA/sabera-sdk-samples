@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """docs/api 配下の API リファレンス雛形を生成する。
 
-シグネチャは SDK 1.2.0 の公開 API に合わせたもの。
+シグネチャは SDK 1.2.1 の公開 API に合わせたもの。
 SDK のバージョンを上げてメソッドが増減したら SPEC を更新して再実行する。
 
 既存ファイルは上書きしない（人間が書いた本文を守るため）。--force で上書き。
@@ -125,6 +125,21 @@ SPEC = [
               [("glassClient", "GlassClient", "切る相手")],
               summary="接続を切る。ペアリングの記録は残るので、次は再接続から始められる。",
               related=["disconnectAndClearBond"]),
+            m("pauseConnection", "suspend fun pauseConnection(glassClient: GlassClient): Boolean",
+              [("glassClient", "GlassClient", "現在接続中のグラス")],
+              "Boolean", ["resumeConnection", "isConnectionPaused"],
+              summary="端末登録とペアリング情報を残したまま、このアプリの接続を手放す。"
+                      "引数のグラスが現在の接続先でなければ false を返す。",
+              note="ファームウェアの更新中は呼ばない。"),
+            m("resumeConnection", "suspend fun resumeConnection(): Boolean", returns="Boolean",
+              related=["pauseConnection", "isConnectionPaused", "connectedDevice"],
+              summary="登録済みのグラスへの接続再開を要求する。true は要求を受け付けたことを示す。"
+                      "接続できたかどうかは connectedDevice で確認する。"
+                      "接続できなければ一時停止が続き、再開をやり直せる。"),
+            m("isConnectionPaused", "val isConnectionPaused: StateFlow<Boolean>", returns="StateFlow<Boolean>",
+              related=["pauseConnection", "resumeConnection"],
+              summary="接続を他のアプリに譲り、このアプリで再開を待っている間は true。"
+                      "アプリを再起動しても一時停止中は自動でつながらない。再開には resumeConnection を呼ぶ。"),
             m("disconnectAndClearBond", "suspend fun disconnectAndClearBond(glassClient: GlassClient)",
               [("glassClient", "GlassClient", "切る相手")],
               summary="接続を切って、OS のペアリングと保存したデバイスIDまで消す。"

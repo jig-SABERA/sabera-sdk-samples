@@ -2,7 +2,7 @@
 title: onDeviceDisappear
 parent: GlassManager
 grandparent: API リファレンス
-nav_order: 12
+nav_order: 15
 ---
 
 # GlassManager.onDeviceDisappear

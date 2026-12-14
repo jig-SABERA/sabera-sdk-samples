@@ -99,6 +99,30 @@ internal object ConnectionSnippets {
         // #endsnippet
     }
 
+    suspend fun pauseConnection(manager: GlassManager, client: GlassClient): Boolean {
+        // #snippet GlassManager.pauseConnection
+        val paused = manager.pauseConnection(glassClient = client)
+        // #endsnippet
+        return paused
+    }
+
+    suspend fun resumeConnection(manager: GlassManager): Boolean {
+        // #snippet GlassManager.resumeConnection
+        val requested = manager.resumeConnection()
+        // #endsnippet
+        return requested
+    }
+
+    fun observePause(manager: GlassManager, scope: CoroutineScope) {
+        // #snippet GlassManager.isConnectionPaused
+        scope.launch {
+            manager.isConnectionPaused.collect { paused ->
+                Log.d("sample", "connection paused: $paused")
+            }
+        }
+        // #endsnippet
+    }
+
     suspend fun forget(manager: GlassManager, client: GlassClient) {
         // #snippet GlassManager.disconnectAndClearBond
         // ペアリング情報も消すため、次回はデバイス選択からやり直しになる

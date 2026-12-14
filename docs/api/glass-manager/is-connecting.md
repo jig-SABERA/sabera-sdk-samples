@@ -2,7 +2,7 @@
 title: isConnecting
 parent: GlassManager
 grandparent: API リファレンス
-nav_order: 16
+nav_order: 19
 ---
 
 # GlassManager.isConnecting

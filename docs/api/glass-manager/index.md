@@ -20,6 +20,9 @@ has_children: true
 | [showAutomaticSelectionDialog](show-automatic-selection-dialog.md) | `suspend fun showAutomaticSelectionDialog(context: Context): GlassClient? suspend fun showAutomaticSelectionDialog(context: Context, beforeConnect: suspend () -> Boolean): GlassClient?` |
 | [connect](connect.md) | `suspend fun connect(glassClient: GlassClient)` |
 | [disconnect](disconnect.md) | `suspend fun disconnect(glassClient: GlassClient)` |
+| [pauseConnection](pause-connection.md) | `suspend fun pauseConnection(glassClient: GlassClient): Boolean` |
+| [resumeConnection](resume-connection.md) | `suspend fun resumeConnection(): Boolean` |
+| [isConnectionPaused](is-connection-paused.md) | `val isConnectionPaused: StateFlow<Boolean>` |
 | [disconnectAndClearBond](disconnect-and-clear-bond.md) | `suspend fun disconnectAndClearBond(glassClient: GlassClient)` |
 | [createClientFromDeviceID](create-client-from-device-id.md) | `fun createClientFromDeviceID(deviceId: String): GlassClient?` |
 | [onDeviceDisappear](on-device-disappear.md) | `fun onDeviceDisappear(address: String)` |

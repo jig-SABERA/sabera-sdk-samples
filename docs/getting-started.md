@@ -20,12 +20,12 @@ maven("https://sdk.sabera.glass/maven")
 アプリの `build.gradle.kts` に依存を追加する。Android は `compileSdk` 37 以上が必要。
 
 ```kotlin
-implementation("jp.jig.sabera.app.sdk:sabera-app-core:1.2.0")
+implementation("jp.jig.sabera.app.sdk:sabera-app-core:1.2.1")
 ```
 
 SDK 利用規約の Gradle プラグインを使う場合は、`pluginManagement.repositories` にも同じ Maven リポジトリを追加する。
 iOS は Xcode の Add Package Dependencies に `https://github.com/jig-SABERA/sabera-sdk-samples` を入れ、
-バージョン `1.2.0` と `SaberaIOS` product を選ぶ。XCFramework の取得にも認証は不要。
+バージョン `1.2.1` と `SaberaIOS` product を選ぶ。XCFramework の取得にも認証は不要。
 
 ## 全体の流れ
 
@@ -138,6 +138,7 @@ class MainActivity : AppCompatActivity() {
 
 | やりたいこと           | 参照先                                                            |
 | ---------------------- | ----------------------------------------------------------------- |
+| SDKアプリから公式アプリへ接続を切り替える | [SDKアプリから公式アプリへ接続を切り替える](guides/connection-handoff.md) |
 | 既存のページを開く     | [ページごとの使い方](pages/)                                      |
 | 画像を表示する         | [画像表示](pages/image.md)                                      |
 | UIを自由に配置する     | [自由配置キャンバス](pages/canvas.md)                           |
