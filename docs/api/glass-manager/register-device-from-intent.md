@@ -2,7 +2,7 @@
 title: registerDeviceFromIntent
 parent: GlassManager
 grandparent: API リファレンス
-nav_order: 13
+nav_order: 16
 ---
 
 # GlassManager.registerDeviceFromIntent

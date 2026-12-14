@@ -2,14 +2,14 @@
 import PackageDescription
 
 // BEGIN KMMBRIDGE VARIABLES BLOCK (do not edit)
-let remoteKotlinUrl = "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-core-kmmbridge/1.2.0/sabera-app-core-kmmbridge-1.2.0.zip"
-let remoteKotlinChecksum = "4dff2f90a658798439d599370d8167888faec06b58fe74cf224d8a72d67187f1"
+let remoteKotlinUrl = "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-core-kmmbridge/1.2.1/sabera-app-core-kmmbridge-1.2.1.zip"
+let remoteKotlinChecksum = "0aa5a595441b51fe5413c442172516793d6d5681cc441e7cbf5e97c143c710d2"
 let packageName = "SaberaAppSDK"
 // END KMMBRIDGE BLOCK
 
-let remoteBridgeUrl = "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-bridge/1.2.0/sabera-app-bridge-1.2.0.zip"
-let remoteBridgeChecksum = "d8e93800b99b786ed69bde44addf018e9afd7510a9ce60571b0e1811691b1f72"
-let remoteOpusUrl = "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-opus/1.2.0/sabera-app-opus-1.2.0.zip"
+let remoteBridgeUrl = "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-bridge/1.2.1/sabera-app-bridge-1.2.1.zip"
+let remoteBridgeChecksum = "83137dcf37e55a91925f0682ec8e43d1ee4bad414455fd2c86c834ff8469bca2"
+let remoteOpusUrl = "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-opus/1.2.1/sabera-app-opus-1.2.1.zip"
 let remoteOpusChecksum = "c8d349d31943f87d1a2212bc0a83327260ff46bea21b3cf15882566b07799d75"
 let bridgeTargetName = "SaberaIOSBridge"
 let opusTargetName = "OggOpus"

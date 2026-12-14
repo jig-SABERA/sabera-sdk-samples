@@ -2,7 +2,7 @@
 title: disconnectAndClearBond
 parent: GlassManager
 grandparent: API リファレンス
-nav_order: 10
+nav_order: 13
 ---
 
 # GlassManager.disconnectAndClearBond
