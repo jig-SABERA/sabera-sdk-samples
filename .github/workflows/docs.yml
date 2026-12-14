@@ -28,7 +28,7 @@ jobs:
 
       - name: コード例をコンパイルする
         working-directory: samples/kmp
-        run: ./gradlew --no-daemon :snippets:compileDebugKotlin :snippets:ktlintCheck
+        run: bash ../../scripts/gradle-with-rate-limit-retry.sh --no-daemon :snippets:compileDebugKotlin :snippets:ktlintCheck
 
       - name: docs のコード例が最新か確かめる
         run: python3 scripts/sync-snippets.py --check
@@ -67,7 +67,7 @@ jobs:
         run: |
           test -z "${SABERA_SDK_PATH:-}"
           test ! -f local.properties
-          ./gradlew --no-daemon ${{ matrix.tasks }}
+          bash ../../scripts/gradle-with-rate-limit-retry.sh --no-daemon ${{ matrix.tasks }}
 
   build:
     runs-on: ubuntu-latest
