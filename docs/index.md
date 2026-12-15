@@ -3,11 +3,11 @@ title: ホーム
 nav_order: 1
 ---
 
-# Sabera App SDK
+# SABERA App SDK
 
-SABERAグラスと通信するアプリを作るための SDK。Android / iOS で同じ API を使う。
+SABERA App SDK を使うと、SABERA グラスと通信するアプリを作れます。Android と iOS で同じ API を使えます。
 
-## SABERAグラスのスペック
+## SABERA グラスのスペック {#saberaグラスのスペック}
 
 アプリ開発に関わるハードウェアの要点。
 
@@ -28,12 +28,12 @@ SABERAグラスと通信するアプリを作るための SDK。Android / iOS �
 
 ## ドキュメント
 
-- [Getting Started](getting-started.md) — セットアップと基本的な使い方
-- [ページごとの使い方](pages/) — グラスに用意された画面ごとの呼び出しフロー
-- [API リファレンス](api/) — 公開 API の一覧
-- [Bluetooth コマンドリスト](bluetooth-commands.md) — コマンドID・パケット形式・対応API
-- [更新履歴](api-history.md) — リファレンスとSDKの更新履歴
-- [サードパーティ表記](third-party-notices.md) — SDKで利用しているサードパーティ
+- [Getting Started](getting-started.md)（セットアップと基本的な使い方）
+- [ページごとの使い方](pages/)（グラスに用意された画面ごとの呼び出し順）
+- [API リファレンス](api/)（公開 API の一覧）
+- [Bluetooth コマンドリスト](bluetooth-commands.md)（コマンド ID・パケット形式・対応 API）
+- [更新履歴](api-history.md)（リファレンスと SDK の更新履歴）
+- [サードパーティ表記](third-party-notices.md)（SDK で利用している第三者のソフトウェア）
 
 ## サンプル
 
@@ -42,4 +42,4 @@ SABERAグラスと通信するアプリを作るための SDK。Android / iOS �
 | [Flutter](https://github.com/jig-SABERA/sabera-sdk-samples/tree/main/samples/flutter) | Android / iOS |
 | [KMP](https://github.com/jig-SABERA/sabera-sdk-samples/tree/main/samples/kmp) | Android / iOS |
 
-Sabera App SDK を使った作品やサンプルを GitHub で公開するときは、リポジトリの `Topics` に [`sabera`](https://github.com/topics/sabera) を追加してください。
+SABERA App SDK を使った作品やサンプルを GitHub で公開するときは、リポジトリの `Topics` に [`sabera`](https://github.com/topics/sabera) を追加してください。

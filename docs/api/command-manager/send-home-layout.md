@@ -13,10 +13,10 @@ fun sendHomeLayout(placements: List<PacketCommandUtils.HomeLayoutKey.Placement>)
 
 ## 概要
 
-ホーム画面の要素の位置と表示状態を更新する。配置は再接続後も残る。
+ホーム画面の配置を更新します。配置は再接続後も残ります。
 
 {: .note }
-> requestHomeLayout に応答があることを先に確認し、座標を 576 × 360 の範囲に収める。
+> `requestHomeLayout()` への応答を確認してから、座標を 576 × 360 ピクセルの範囲内に指定してください。
 
 ## 引数
 

@@ -13,7 +13,7 @@ fun parseResponse(value: ByteArray)
 
 ## 概要
 
-グラスから届いたパケットを解析する。requestSystemStatus や requestSettingSync の応答を自前で受けるときに使う。ジェスチャーや6DoFのように専用の Flow があるものは、そちらを購読すればよい。
+グラスから届いたパケットを解析します。`requestSystemStatus()` や `requestSettingSync()` の応答をアプリで処理するときに使います。ジェスチャーや 6DoF のように専用の Flow がある場合は、その Flow を購読してください。
 
 ## 引数
 

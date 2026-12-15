@@ -13,7 +13,7 @@ suspend fun transferHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height:
 
 ## 概要
 
-ホーム画面の画像を転送し、全チャンクの書き込みに成功すると true を返す。
+ホーム画面への画像転送で、すべての BLE 書き込みの完了を待つときに使います。
 
 ## 引数
 
@@ -28,7 +28,7 @@ suspend fun transferHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height:
 
 ## 戻り値
 
-`Boolean`
+`Boolean`。画像の全チャンクを書き込めた場合は `true` です。
 
 ## 使用例
 

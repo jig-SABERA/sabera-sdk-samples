@@ -13,7 +13,7 @@ fun sendAiChatStatus(status: CommandManager.AiChatStatus)
 
 ## 概要
 
-AI 応答の生成状態を送る。`COMPLETE` を送るまでグラスは生成中の表示を続ける。
+AI の回答の生成状態を送ります。`COMPLETE` を送るまで、グラスは生成中と表示します。
 
 ## 引数
 

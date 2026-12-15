@@ -6,19 +6,15 @@ nav_order: 2
 
 # 翻訳
 
-訳文と言語ペアを出す画面。翻訳そのものはアプリ側で行い、結果だけを送る。
+訳文と言語ペアを表示します。翻訳はアプリで行い、結果をグラスに送ります。
 
 ## 開く
 
-`enterTranslatePage()` を呼ぶ。次に `sendTranslateLanguage()` で言語ラベルを決め、
-`sendTranslateContent()` で本文を送る、の順で使う。
-
-言語コードは `"ENG"` / `"JPN"` などの3文字。ラベルの表示だけを切り替えるコマンドなので、
-画面遷移は起こらない。
+`enterTranslatePage()` で画面を開きます。`sendTranslateLanguage()` で言語ラベルを決めてから、`sendTranslateContent()` で本文を送ります。
 
 ## 訳文を送る
 
-送るたびに表示は置き換わる。長い本文は SDK が分割して送る。
+新しい訳文で表示を更新するには `sendTranslateContent()` を使います。
 
 <!-- snippet: pages.translate -->
 ```kotlin
@@ -34,13 +30,13 @@ commandManager.clearInscriptionText()
 
 ## 消す・やめる
 
-`clearInscriptionText()` で消える。テレプロンプターと同じバッファを使っている。
+表示を消すときは `clearInscriptionText()` を使います。テレプロンプターでもこの API を使います。
 
-ページを離れるときは `enterHomePage()`。
+画面を離れるときは `enterHomePage()` を呼びます。
 
 ## 関連 API
 
 - `enterTranslatePage()`
-- `sendTranslateLanguage(source: String, target: String)`
-- `sendTranslateContent(content: String)`
+- `sendTranslateLanguage()`
+- `sendTranslateContent()`
 - `clearInscriptionText()`

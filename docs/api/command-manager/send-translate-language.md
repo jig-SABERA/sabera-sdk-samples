@@ -13,7 +13,7 @@ fun sendTranslateLanguage(source: String, target: String)
 
 ## 概要
 
-翻訳ページに出す言語ラベルを切り替える。本文を送る前に呼ぶ。画面遷移は起こらない。
+翻訳画面の言語ラベルを切り替えます。画面は切り替わりません。
 
 ## 引数
 

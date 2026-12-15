@@ -13,7 +13,7 @@ fun requestSystemStatus()
 
 ## 概要
 
-バッテリー残量・装着状態・充電状態の通知をグラスに要求する。残量は batteryLevel、充電状態は charging に反映される。装着状態は parseResponse で受ける。
+グラスにバッテリー残量、装着状態、充電状態の通知を要求します。接続後に SDK が一度要求します。残量は `batteryLevel`、充電状態は `charging` に反映します。装着状態は `parseResponse()` で受け取れます。
 
 ## 戻り値
 

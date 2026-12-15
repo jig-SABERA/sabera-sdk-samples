@@ -6,12 +6,11 @@ nav_order: 8
 
 # ナビ
 
-次の曲がり角・距離・到着時刻と地図を出す画面。経路の計算はアプリ側で行い、表示内容だけを送る。
+次の曲がり角、距離、到着時刻、地図を表示します。経路はアプリで計算し、表示する情報をグラスに送ります。
 
 ## 開いて送る
 
-`enterNavigationPage()` で開き、`sendNaviLanguage()` で言語を決め、`sendNaviStatus()` で
-状態を送ってから `sendNavi()` で案内を送る。
+`enterNavigationPage()` で画面を開き、`sendNaviLanguage()` で言語を決めます。`sendNaviStatus()` で状態を送ってから `sendNavi()` で案内を送ります。
 
 <!-- snippet: pages.navigation -->
 ```kotlin
@@ -41,28 +40,21 @@ commandManager.sendNaviStatus(CommandManager.NaviStatus.ARRIVED)
 | `START` | 案内中。`sendNavi()` の内容が出るのはこの状態のときだけ |
 | `ARRIVED` | 到着 |
 
-`sendNavi()` の地図は省略できる。渡すときは `bitmapWidth` と `bitmapHeight` も必須で、
-どちらも255まで。全体ルートのように大きい画像は `sendNaviLargeImage()` で送る。こちらは
-[キャンバス](canvas.md)の画像とグラス側のバッファを共有している。
-
-言語コードは `"JPN"` / `"ENG"` などの3文字。到着時刻ラベルの切り替えに使われ、画面遷移や
-表示状態には影響しない。
+案内に添える地図の寸法とデータ形式は [`sendNavi()` の引数](../api/command-manager/send-navi.md#引数)を参照してください。全体ルートなどの大きな地図には `sendNaviLargeImage()` を使ってください。[キャンバスの制限](canvas.md#制限)も参照してください。
 
 ## 方位を送り続ける
 
-グラスは磁力計を持たず、方位を単体で保てない。案内中は数秒おきに `sendNaviCourse()` で
-端末の GPS 進行方向を送り、ジャイロのドリフトを補正する。北を0とした時計回りの度数で、
-0以上360未満。
+グラスは磁力計を持たないため、案内中は数秒おきに `sendNaviCourse()` でスマートフォンの GPS 進行方向を送ってください。グラスは受け取った値を使ってジャイロのずれを補正します。方位の指定方法は `sendNaviCourse()` の引数を参照してください。
 
 ## やめる
 
-`enterHomePage()` で閉じる。
+`enterHomePage()` で画面を閉じます。
 
 ## 関連 API
 
 - `enterNavigationPage()`
-- `sendNaviLanguage(languageCode: String)`
-- `sendNaviStatus(status: CommandManager.NaviStatus)`
-- `sendNavi(maneuverIcon: CommandManager.ManeuverIcon, instructionText: String, distanceText: String, estimatedArrivalText: String, timeAndDistanceText: String, bitmapWidth: Int?, bitmapHeight: Int?, grayscale: ByteArray?)`
-- `sendNaviLargeImage(width: Int, height: Int, grayscale: ByteArray)`
-- `sendNaviCourse(courseDegrees: Double)`
+- `sendNaviLanguage()`
+- `sendNaviStatus()`
+- `sendNavi()`
+- `sendNaviLargeImage()`
+- `sendNaviCourse()`

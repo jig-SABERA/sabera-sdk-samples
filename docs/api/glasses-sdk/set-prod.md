@@ -7,22 +7,19 @@ nav_order: 2
 
 # GlassesSDK.setProd
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 fun setProd(isProd: Boolean)
 ```
 
 ## 概要
 
-<!-- WIP -->
+開発中に Bluetooth パケットの内容など詳しいログを調べるときに使います。ログの出力先は `setLogger()` で登録します。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `isProd` | `Boolean` | <!-- WIP --> |
+| `isProd` | `Boolean` | 本番用の動作では `true`（既定値）、開発用の動作では `false` |
 
 ## 戻り値
 

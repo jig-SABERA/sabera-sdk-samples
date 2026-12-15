@@ -5,32 +5,30 @@ nav_order: 2
 
 # Getting Started
 
-SABERA App SDK を使ってSABERAグラスと通信するアプリを作る手順。 SABERA
-SDKはネイティブAPIとして提供している。
+SABERA App SDK を使って、SABERA グラスと通信するアプリを作ります。SDK はネイティブ API を提供します。
 
 ## SDK の取得設定
 
-SDK 1.1.3 以降は [sdk.sabera.glass/maven](https://sdk.sabera.glass/maven) から認証なしで取得できる。
-`settings.gradle.kts` の `dependencyResolutionManagement.repositories` に次を追加する。
+Android 向けの SDK は [sdk.sabera.glass/maven](https://sdk.sabera.glass/maven) から認証なしで取得できます。配布先が変わった時期は [API 更新履歴](api-history.md#112)を参照してください。
+`settings.gradle.kts` の `dependencyResolutionManagement.repositories` に次を追加してください。
 
 ```kotlin
 maven("https://sdk.sabera.glass/maven")
 ```
 
-アプリの `build.gradle.kts` に依存を追加する。Android は `compileSdk` 37 以上が必要。
+アプリの `build.gradle.kts` に依存関係を追加してください。Android は `compileSdk` 37 以上が必要です。
 
 ```kotlin
 implementation("jp.jig.sabera.app.sdk:sabera-app-core:1.2.1")
 ```
 
-SDK 利用規約の Gradle プラグインを使う場合は、`pluginManagement.repositories` にも同じ Maven リポジトリを追加する。
-iOS は Xcode の Add Package Dependencies に `https://github.com/jig-SABERA/sabera-sdk-samples` を入れ、
-バージョン `1.2.1` と `SaberaIOS` product を選ぶ。XCFramework の取得にも認証は不要。
+SDK 利用規約の Gradle プラグインを使う場合は、`pluginManagement.repositories` にも同じ Maven リポジトリを追加してください。
+iOS では Xcode の「Add Package Dependencies」に `https://github.com/jig-SABERA/sabera-sdk-samples` を入力し、
+バージョン `1.2.1` と製品 `SaberaIOS` を選んでください。XCFramework も認証なしで取得できます。
 
 ## 全体の流れ
 
-このページは Android 向けに書いている。iOS も API の並びは同じだが、
-マニフェストの設定と権限の要求は要らない。
+以下は Android の手順です。iOS でも同じ順に API を呼びます。マニフェストを設定して権限を要求する手順は Android 向けです。
 
 ```mermaid
 flowchart TD
@@ -53,7 +51,7 @@ flowchart TD
 
 ## 1. マニフェストと権限
 
-`AndroidManifest.xml` に権限と、SDK 内蔵のサービスを書く。
+`AndroidManifest.xml` に、必要な権限と SDK に含まれるサービスを記載してください。
 
 ```xml
 <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
@@ -72,7 +70,7 @@ flowchart TD
 
 ## 2. 接続してホーム画面を出す
 
-`MainActivity.kt`に、SABERAに接続してホーム画面を出すまでのコードを書く。
+`MainActivity.kt` に、SABERA グラスに接続してホーム画面を表示する処理を書きます。
 
 ```kotlin
 class MainActivity : AppCompatActivity() {
@@ -122,23 +120,16 @@ class MainActivity : AppCompatActivity() {
 }
 ```
 
-ノート:
-
-- [`SdkActivityHost.showBleDeviceSelectionDialog`](api/sdk-activity-host/show-ble-device-selection-dialog.md)
-  — プロセスに1つとする。`onDestroy()`で破棄すること。
-- [`showAutomaticSelectionDialog()`](api/glass-manager/show-automatic-selection-dialog.md)
-  — 選択ダイアログ表示したあと、接続まで処理する。別途`connect()`
-  を呼ぶ必要はない。
-- [`createCommandManager()`](api/glass-client/create-command-manager.md) —
-  コマンドは内部キューに積まれて順番に送信される。
-- [`enterHomePage()`](api/command-manager/enter-home-page.md) —
-  グラス側の画面を切り替える。コンテンツ送信は、対応するページを開いていないと表示されない
+- [`SdkActivityHost.showBleDeviceSelectionDialog`](api/sdk-activity-host/show-ble-device-selection-dialog.md) はプロセスに1つです。`onDestroy()` で `null` に戻してください。
+- 上のコード例では、[`showAutomaticSelectionDialog()`](api/glass-manager/show-automatic-selection-dialog.md) に設定した選択処理が接続まで行います。
+- [`createCommandManager()`](api/glass-client/create-command-manager.md) で取得したマネージャーに渡したコマンドは、SDK のキューに入り、順番に送信されます。
+- [`enterHomePage()`](api/command-manager/enter-home-page.md) は表示をホーム画面に切り替えます。コンテンツは対応する画面を開いてから送ってください。
 
 ## 次のステップ
 
 | やりたいこと           | 参照先                                                            |
 | ---------------------- | ----------------------------------------------------------------- |
-| SDKアプリから公式アプリへ接続を切り替える | [SDKアプリから公式アプリへ接続を切り替える](guides/connection-handoff.md) |
+| SDK アプリから公式アプリへ接続を切り替える | [SDK アプリから公式アプリへ接続を切り替える](guides/connection-handoff.md) |
 | 既存のページを開く     | [ページごとの使い方](pages/)                                      |
 | 画像を表示する         | [画像表示](pages/image.md)                                      |
 | UIを自由に配置する     | [自由配置キャンバス](pages/canvas.md)                           |

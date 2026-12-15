@@ -7,14 +7,14 @@ has_children: true
 
 # GlassClient
 
-接続済みの1台を表す。`GlassManager.connectedDevice` から得る。
+1台のグラスと通信するクライアントです。接続済みのクライアントは `GlassManager.connectedDevice` から取得できます。
 
 | メソッド | シグネチャ |
 |---|---|
 | [connected](connected.md) | `val connected: StateFlow<Boolean>` |
 | [deviceName](device-name.md) | `val deviceName: String?` |
-| [deviceIdentifier](device-identifier.md) | `val deviceIdentifier: String?` |
-| [isConnectionValid](is-connection-valid.md) | `fun isConnectionValid(): Boolean` |
+| [deviceIdentifier](device-identifier.md) | `val deviceIdentifier: String` |
+| [isConnectionValid](is-connection-valid.md) | `val isConnectionValid: Boolean` |
 | [createCommandManager](create-command-manager.md) | `fun createCommandManager(): CommandManager` |
 | [micChannel](mic-channel.md) | `val micChannel: StateFlow<Int?>`<br>`fun setMicChannel(channel: Int?)` |
 | [sendCommand](send-command.md) | `suspend fun sendCommand(command: ByteArray)` |

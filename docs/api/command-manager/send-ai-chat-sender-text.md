@@ -17,13 +17,13 @@ fun sendAiChatSenderText(
 
 ## 概要
 
-吹き出しの主体と本文をまとめて送る。質問は `USER`、回答は `AI` で送る。1パケットに収まらない長文は sendAiChatText で続きを流す。
+AI アシスタントの画面に吹き出しを追加します。長い本文は `sendAiChatText()` で続けて送れます。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `sender` | `CommandManager.AiChatSender` | 吹き出しの主体 |
+| `sender` | `CommandManager.AiChatSender` | 話し手。質問は `USER`、回答は `AI` |
 | `text` | `String` | 表示する本文 |
 | `model` | `CommandManager.AiChatModel?` | `AI` のときに表示する生成モデル |
 

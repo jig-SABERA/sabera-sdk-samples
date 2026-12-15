@@ -13,7 +13,7 @@ fun syncNotificationCount(count: Int)
 
 ## 概要
 
-未読通知の件数をグラスに知らせる。ホームの通知バッジに反映される。未接続だと捨てられるので connected を見てから送る。
+未読通知の件数をグラスに送り、ホーム画面の通知バッジに反映します。未接続時は送信されないため、送る前に `CommandManager.connected` を確認してください。
 
 ## 引数
 

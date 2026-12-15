@@ -7,22 +7,22 @@ nav_order: 13
 
 # GlassManager.disconnectAndClearBond
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 suspend fun disconnectAndClearBond(glassClient: GlassClient)
 ```
 
 ## 概要
 
-<!-- WIP -->
+Android でグラスとの接続を終了し、指定したグラスの Bluetooth ペアリング情報の削除を試みるときに使います。
+
+{: .note }
+> Android での接続先の記録と Companion Device Manager の登録は `disconnect()` と同様に扱います。iOS での動作は `disconnect()` と同じです。iOS のアクセサリ登録を解除する場合は `showDisconnectSheetIOS()` を使ってください。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `glassClient` | `GlassClient` | <!-- WIP --> |
+| `glassClient` | `GlassClient` | 接続を切るグラスのクライアント |
 
 ## 戻り値
 
@@ -32,7 +32,6 @@ suspend fun disconnectAndClearBond(glassClient: GlassClient)
 
 <!-- snippet: GlassManager.disconnectAndClearBond -->
 ```kotlin
-// ペアリング情報も消すため、次回はデバイス選択からやり直しになる
 manager.disconnectAndClearBond(client)
 ```
 <!-- /snippet -->

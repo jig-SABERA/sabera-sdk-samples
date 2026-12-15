@@ -13,7 +13,7 @@ fun enterGlassAngleAdjustmentPage()
 
 ## 概要
 
-ヘッドアップ角度調整ページを開く。閾値は sendWakeupTiltThreshold で送る。
+ヘッドアップ角度の調整画面を開きます。しきい値は `sendWakeupTiltThreshold()` で送ります。
 
 ## 戻り値
 

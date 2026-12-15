@@ -7,20 +7,17 @@ nav_order: 1
 
 # GlassClient.connected
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 val connected: StateFlow<Boolean>
 ```
 
 ## 概要
 
-<!-- WIP -->
+個々のグラスの接続状態を監視できます。アプリの現在の接続先を知りたいときは `GlassManager.connectedDevice` を使います。
 
 ## 戻り値
 
-`StateFlow<Boolean>`
+`StateFlow<Boolean>`。接続中は `true`、未接続または切断後は `false` です。
 
 ## 使用例
 

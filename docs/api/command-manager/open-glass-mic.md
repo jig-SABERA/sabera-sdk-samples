@@ -13,7 +13,7 @@ fun openGlassMic()
 
 ## 概要
 
-グラスのマイクを開く。開いている間、音声は `GlassClient.addAudioDataEventListener` に届く。マイクのチャンネルは接続中のデバイスに合わせて SDK 側で決まる。
+グラスのマイクを開きます。開いている間、音声は `GlassClient.addAudioDataEventListener` に届きます。マイクを開くときは `GlassClient.micChannel` の設定を使います。
 
 ## 戻り値
 

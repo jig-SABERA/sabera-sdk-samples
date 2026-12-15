@@ -13,10 +13,10 @@ fun sendHomeLayoutText(id: Int, font: PacketCommandUtils.HomeLayoutKey.TextFont,
 
 ## 概要
 
-ホーム画面の要素の前面に白文字を置く。テキストは指定した矩形内で折り返す。
+ホーム画面の要素の前面に白いテキストを重ねます。
 
 {: .note }
-> 本文を含めて約 190 バイトまで。テキストは再起動や BLE の再接続で消える。
+> 本文を含めて約190バイトが上限です。テキストは再起動や BLE の再接続で消えます。
 
 ## 引数
 
@@ -28,7 +28,7 @@ fun sendHomeLayoutText(id: Int, font: PacketCommandUtils.HomeLayoutKey.TextFont,
 | `y` | `Int` | <!-- WIP --> |
 | `width` | `Int` | <!-- WIP --> |
 | `height` | `Int` | <!-- WIP --> |
-| `text` | `String` | <!-- WIP --> |
+| `text` | `String` | 表示する本文。指定した矩形内で折り返す |
 
 ## 戻り値
 

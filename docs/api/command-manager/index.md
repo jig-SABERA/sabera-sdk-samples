@@ -7,7 +7,7 @@ has_children: true
 
 # CommandManager
 
-グラス側の画面遷移・コンテンツ送信・イベント購読。`GlassClient.createCommandManager()` で作る。
+グラスの画面を切り替えたり、コンテンツを送信したり、イベントを購読したりする API です。`GlassClient.createCommandManager()` で取得できます。
 
 | メソッド | シグネチャ |
 |---|---|

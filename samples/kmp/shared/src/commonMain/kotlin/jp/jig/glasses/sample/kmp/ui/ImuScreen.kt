@@ -77,8 +77,7 @@ fun ImuScreen(client: GlassClient, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
         ) {
             Text(
-                "FEATURE_VERSION 2.0.0 以上のファームが対象。切断するとグラス側で止まるので、" +
-                    "再接続したら開始し直す。",
+                "切断するとグラス側で止まるので、再接続したら開始し直す。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(16.dp))

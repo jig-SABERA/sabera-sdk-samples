@@ -6,12 +6,11 @@ nav_order: 9
 
 # 調整・デバッグ
 
-かけ心地の調整と、動作確認のための画面。
+グラスのかけ心地を調整したり、動作を確かめたりするための画面です。
 
 ## ヘッドアップ角度調整
 
-`enterGlassAngleAdjustmentPage()` で開く。顔を上げたときに画面を点ける閾値は
-`sendWakeupTiltThreshold()` で度数で送る。
+`enterGlassAngleAdjustmentPage()` で画面を開きます。顔を上げたときに画面を点灯する角度は、`sendWakeupTiltThreshold()` に度数で渡します。
 
 <!-- snippet: pages.angle-adjustment -->
 ```kotlin
@@ -22,8 +21,7 @@ commandManager.sendWakeupTiltThreshold(degrees = 20)
 
 ## 画面位置調整
 
-`sendAdjust()` は表示位置の目安になる画像を出す。ページを開くコマンドではなく、
-今の画面の上に重ねる。
+`sendAdjust()` は表示位置の目安になる画像を、開いている画面の上に重ねます。
 
 <!-- snippet: pages.adjust -->
 ```kotlin
@@ -46,12 +44,11 @@ commandManager.sendAdjust(
 
 ## IMU・照度のデバッグ
 
-`enterImuDebugPage()` でセンサーの生の値を出す画面を開く。アプリ側で値を扱うなら
-`imuData` を購読する。
+`enterImuDebugPage()` でセンサーの生の値を表示できます。アプリで値を扱うときは `imuData` を購読してください。
 
 ## 関連 API
 
 - `enterGlassAngleAdjustmentPage()`
-- `sendWakeupTiltThreshold(degrees: Int)`
-- `sendAdjust(status: CommandManager.AdjustStatus, imageType: CommandManager.AdjustImageType)`
+- `sendWakeupTiltThreshold()`
+- `sendAdjust()`
 - `enterImuDebugPage()`

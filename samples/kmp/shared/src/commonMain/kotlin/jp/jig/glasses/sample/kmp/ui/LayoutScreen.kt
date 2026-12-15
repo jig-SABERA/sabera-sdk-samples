@@ -83,7 +83,7 @@ fun LayoutScreen(client: GlassClient, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
         ) {
             Text(
-                "送るだけでレイアウト画面に移る。FEATURE_VERSION 2.0.0 以上のファームが対象。",
+                "送るだけでレイアウト画面に移る。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(16.dp))

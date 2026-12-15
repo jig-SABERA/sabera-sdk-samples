@@ -13,7 +13,7 @@ fun syncWeather(type: CommandManager.WeatherType, value: Int)
 
 ## 概要
 
-天気情報をグラスに同期する。気温とアイコンは別々に送る。
+天気情報をグラスへ同期します。気温とアイコンは別々に送ってください。
 
 ## 引数
 

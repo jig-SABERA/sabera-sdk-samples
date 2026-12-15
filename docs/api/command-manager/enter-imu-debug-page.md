@@ -13,7 +13,7 @@ fun enterImuDebugPage()
 
 ## 概要
 
-IMU・照度のデバッグページを開く。
+IMU と照度のデバッグ画面を開きます。
 
 ## 戻り値
 

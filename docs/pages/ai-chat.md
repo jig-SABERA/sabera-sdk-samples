@@ -6,22 +6,17 @@ nav_order: 3
 
 # AI アシスタント
 
-質問と回答を吹き出しで並べる画面。生成はアプリ側で行い、テキストと状態を送る。
+質問と回答を吹き出しで並べます。回答の生成はアプリで行い、グラスには本文と状態を送ります。
 
 ## 開く
 
-本文のフォントは言語で変わり、グラスは開いた時点のフォントを使う。そのため
-`sendAiChatLanguage()` を先に送ってから `enterAiChatPage()` を呼ぶ。言語コードは
-`"JPN"` / `"ENG"` / `"CHS"` / `"CHT"` などの3文字。
+グラスは画面を開くときに、言語に合うフォントを選びます。`sendAiChatLanguage()` を送ってから `enterAiChatPage()` を呼んでください。言語コードは `sendAiChatLanguage()` の引数を参照してください。
 
 ## 吹き出しを送る
 
-`sendAiChatSenderText()` は主体と本文をまとめて送る。質問は `USER`、回答は `AI`。
-`AI` のときは `model` を渡すと生成モデル名が出る。
+質問や回答の吹き出しを追加するには `sendAiChatSenderText()` を使います。
 
-回答を流し始める前に `sendAiChatSenderStatus()` で `AI` と `GENERATING` を送り、
-書き終わったら `sendAiChatStatus(COMPLETE)` を送る。`COMPLETE` を送るまでグラスは
-生成中の表示を続ける。
+回答を送り始める前に `sendAiChatSenderStatus()` で `AI` と `GENERATING` を送ります。回答を送り終えたら `sendAiChatStatus(COMPLETE)` を呼んでください。それまでグラスは生成中と表示します。
 
 <!-- snippet: pages.ai-chat -->
 ```kotlin
@@ -39,8 +34,7 @@ commandManager.sendAiChatStatus(CommandManager.AiChatStatus.COMPLETE)
 ```
 <!-- /snippet -->
 
-1パケットに収まらない長文は、続きを `sendAiChatText()` で流す。こちらは主体を指定しない
-ので、最初の吹き出しは `sendAiChatSenderText()` で作る。
+1パケットに収まらない長文は `sendAiChatText()` で続きを送れます。`sendAiChatSenderText()` で先に話し手を指定して、吹き出しを作ってください。
 
 ## 消す・やめる
 
@@ -50,19 +44,17 @@ commandManager.clearAiChat()
 ```
 <!-- /snippet -->
 
-`clearAiChat()` は ファームウェア 1.1.0 以降が対象。未対応のファームは
-このコマンドを読み捨てて表示が残るため、`clearAiChatLegacy()` で改行を流し込んで
-見かけ上クリアする。
+`clearAiChat()` はファームウェアの `FEATURE_VERSION` 1.1.0 以降で使えます。それより前のバージョンでは表示が残るため、`clearAiChatLegacy()` で改行を送り、表示を空にしてください。
 
-ページを離れるときは `enterHomePage()`。
+ページを離れるときは `enterHomePage()` を呼びます。
 
 ## 関連 API
 
-- `sendAiChatLanguage(languageCode: String)`
+- `sendAiChatLanguage()`
 - `enterAiChatPage()`
-- `sendAiChatSenderText(sender: CommandManager.AiChatSender, text: String, model: CommandManager.AiChatModel?)`
-- `sendAiChatSenderStatus(sender: CommandManager.AiChatSender, status: CommandManager.AiChatStatus, model: CommandManager.AiChatModel?)`
-- `sendAiChatStatus(status: CommandManager.AiChatStatus)`
-- `sendAiChatText(text: String)`
+- `sendAiChatSenderText()`
+- `sendAiChatSenderStatus()`
+- `sendAiChatStatus()`
+- `sendAiChatText()`
 - `clearAiChat()`
 - `clearAiChatLegacy()`

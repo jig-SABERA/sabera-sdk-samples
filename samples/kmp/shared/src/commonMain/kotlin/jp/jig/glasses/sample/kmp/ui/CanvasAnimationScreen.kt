@@ -64,7 +64,7 @@ private const val INTERVAL_STEPS = 0
 
 /**
  * キャンバスのアニメーションで動画を流す画面。
- * FEATURE_VERSION 2.3.0 で入った ANIM_START / ANIM_FRAME / ANIM_STOP を通す。
+ * ANIM_START / ANIM_FRAME / ANIM_STOP を通す。
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -136,7 +136,7 @@ fun CanvasAnimationScreen(client: GlassClient, onBack: () -> Unit) {
         ) {
             Text(
                 "4:3 のまま寸法と interval を選んで送り続ける。同梱データは ${BAD_APPLE_WIDTH}×$BAD_APPLE_HEIGHT の5fpsぶんで、" +
-                    "小さい寸法は間引いて作る。FEATURE_VERSION 2.3.0 以上のファームが対象。",
+                    "小さい寸法は間引いて作る。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(16.dp))

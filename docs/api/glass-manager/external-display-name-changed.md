@@ -7,20 +7,17 @@ nav_order: 6
 
 # GlassManager.externalDisplayNameChanged
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
-val externalDisplayNameChanged: SharedFlow<String?>
+val externalDisplayNameChanged: SharedFlow<String>
 ```
 
 ## 概要
 
-<!-- WIP -->
+iOS でグラスの表示名に合わせてアプリの表示を更新するときに使います。
 
 ## 戻り値
 
-`SharedFlow<String?>`
+`SharedFlow<String>`。iOS では変更後の表示名を通知します。Android では通知されません。
 
 ## 使用例
 

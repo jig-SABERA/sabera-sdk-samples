@@ -13,11 +13,11 @@ val imuData: SharedFlow<CommandManager.ImuData>
 
 ## 概要
 
-6DoF のセンサー値。startImuData を呼ぶまで何も流れない。1サンプルは加速度[mg]・角速度[dps]・ピッチとヨー[度]と、AR起動からの経過時間[ms]を持つ。並べ替えや間隔の計算は受信時刻ではなくこの経過時間を使う。送信キューが詰まるとグラス側がサンプルを捨てるため、指定した周期どおりには届かない。
+グラスの動きをアプリで扱うため、`startImuData()` で有効にした6DoFデータを購読できます。
 
 ## 戻り値
 
-`SharedFlow<CommandManager.ImuData>`
+`SharedFlow<CommandManager.ImuData>`。各サンプルには加速度（mg）、角速度（dps）、ピッチとヨー（度）、AR 起動からの経過時間（ms）が入ります。間隔の計算や並べ替えには経過時間を使ってください。グラスの送信キューが詰まった場合にサンプルを捨てるため、指定の周期どおりに届かないことがあります。
 
 ## 使用例
 

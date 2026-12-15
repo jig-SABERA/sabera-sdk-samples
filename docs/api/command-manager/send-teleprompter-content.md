@@ -14,7 +14,7 @@ fun sendTeleprompterContent(content: String, percent: Int)
 
 ## 概要
 
-テレプロンプトに原稿を送る。200バイトを超える分は分割して送られる。`percent` つきの overload はスクロールバーの位置も一緒に送る。
+テレプロンプターに原稿の全文を送ります。1パケットに収まらない原稿は SDK が分割して送ります。
 
 ## 引数
 

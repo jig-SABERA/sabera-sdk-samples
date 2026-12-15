@@ -7,26 +7,23 @@ nav_order: 14
 
 # GlassManager.createClientFromDeviceID
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 fun createClientFromDeviceID(deviceId: String): GlassClient?
 ```
 
 ## 概要
 
-<!-- WIP -->
+既知のデバイス ID からグラスを扱うときに使います。接続するには `connect()` を呼びます。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `deviceId` | `String` | <!-- WIP --> |
+| `deviceId` | `String` | `GlassClient.deviceIdentifier` で取得したデバイス ID |
 
 ## 戻り値
 
-`GlassClient?`
+`GlassClient?`。渡した ID が無効な場合や、OS から対象を取得できない場合は `null` です。
 
 ## 使用例
 

@@ -7,20 +7,17 @@ nav_order: 5
 
 # GlassClient.createCommandManager
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 fun createCommandManager(): CommandManager
 ```
 
 ## 概要
 
-<!-- WIP -->
+このグラスの画面を切り替えたり、コンテンツを送ったりするときに使います。
 
 ## 戻り値
 
-`CommandManager`
+このクライアントに対応する `CommandManager` です。同じクライアントで繰り返し呼ぶと同じインスタンスを返します。
 
 ## 使用例
 

@@ -7,17 +7,17 @@ has_children: true
 
 # GlassManager
 
-デバイスの探索・接続・切断を担う。`getGlassManager(context)` で取得する。
+グラスの探索、接続、切断を管理します。`getGlassManager(context)` で取得できます。
 
 | メソッド | シグネチャ |
 |---|---|
-| [getGlassManager](get-glass-manager.md) | `fun getGlassManager(context: Context): GlassManager` |
+| [getGlassManager](get-glass-manager.md) | `fun getGlassManager(context: PlatformContext): GlassManager` |
 | [connectedDevice](connected-device.md) | `val connectedDevice: StateFlow<GlassClient?>` |
 | [lastConnectedDevice](last-connected-device.md) | `val lastConnectedDevice: GlassClient?` |
 | [hasLastConnectedDevice](has-last-connected-device.md) | `val hasLastConnectedDevice: Boolean` |
 | [selectionDialogPresented](selection-dialog-presented.md) | `val selectionDialogPresented: SharedFlow<Unit>` |
-| [externalDisplayNameChanged](external-display-name-changed.md) | `val externalDisplayNameChanged: SharedFlow<String?>` |
-| [showAutomaticSelectionDialog](show-automatic-selection-dialog.md) | `suspend fun showAutomaticSelectionDialog(context: Context): GlassClient? suspend fun showAutomaticSelectionDialog(context: Context, beforeConnect: suspend () -> Boolean): GlassClient?` |
+| [externalDisplayNameChanged](external-display-name-changed.md) | `val externalDisplayNameChanged: SharedFlow<String>` |
+| [showAutomaticSelectionDialog](show-automatic-selection-dialog.md) | `suspend fun showAutomaticSelectionDialog(context: PlatformContext): GlassClient? suspend fun showAutomaticSelectionDialog(context: PlatformContext, beforeConnect: suspend () -> Boolean): GlassClient?` |
 | [connect](connect.md) | `suspend fun connect(glassClient: GlassClient)` |
 | [disconnect](disconnect.md) | `suspend fun disconnect(glassClient: GlassClient)` |
 | [pauseConnection](pause-connection.md) | `suspend fun pauseConnection(glassClient: GlassClient): Boolean` |

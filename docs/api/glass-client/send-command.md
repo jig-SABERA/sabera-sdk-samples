@@ -13,8 +13,8 @@ suspend fun sendCommand(command: ByteArray)
 
 ## 概要
 
-ヘッダ・長さ・ペイロードを含む完成したパケットを、通常コマンド用Characteristicへ送る。
-パケットの形式と直接送信時の注意事項は[Bluetooth コマンドリスト](../../bluetooth-commands.md)を参照。
+ヘッダー、長さ、ペイロードを含むパケットを、通常コマンド用のキャラクタリスティックに送ります。
+パケットの形式と直接送信時の注意事項は [Bluetooth コマンドリスト](../../bluetooth-commands.md) を参照してください。
 
 ## 引数
 

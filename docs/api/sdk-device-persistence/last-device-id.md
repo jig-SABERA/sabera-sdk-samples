@@ -7,20 +7,17 @@ nav_order: 1
 
 # SdkDevicePersistence.lastDeviceId
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 var lastDeviceId: String?
 ```
 
 ## 概要
 
-<!-- WIP -->
+`setDevicePersistence()` に渡す実装で、SDK からの保存と読み取りを受け付けます。
 
 ## 戻り値
 
-`String?`
+`String?`。記録がない場合や記録を消す場合の値は `null` です。
 
 ## 使用例
 

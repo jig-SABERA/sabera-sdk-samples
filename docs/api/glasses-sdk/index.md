@@ -7,7 +7,7 @@ has_children: true
 
 # GlassesSDK
 
-SDK 全体の初期設定を行うシングルトン。`Application.onCreate()` で呼ぶ。
+SDK 全体を設定するシングルトンです。Android では `Application.onCreate()` など、アプリの起動時に設定します。
 
 | メソッド | シグネチャ |
 |---|---|

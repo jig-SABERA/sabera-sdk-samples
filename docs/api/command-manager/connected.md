@@ -13,11 +13,11 @@ val connected: StateFlow<Boolean>
 
 ## 概要
 
-グラスとつながっている間 true。GlassClient.connected と同じ状態を返す。送信メソッドは未接続だと黙って捨てられるので、通知の転送のように取りこぼしたくないものはこれを見てから送る。
+コマンドを送る前に、グラスとの接続を確認するときに使います。未接続の間は、送信メソッドを呼んでもコマンドを送りません。
 
 ## 戻り値
 
-`StateFlow<Boolean>`
+`StateFlow<Boolean>`。`GlassClient.connected` と同じ接続状態を返します。
 
 ## 使用例
 

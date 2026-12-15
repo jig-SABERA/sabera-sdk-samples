@@ -13,7 +13,7 @@ fun sendSettingPageVisibility(show: Boolean)
 
 ## 概要
 
-グラス側の設定画面の表示・非表示を通知する。
+グラスの設定画面を表示しているかどうかを通知します。
 
 ## 引数
 

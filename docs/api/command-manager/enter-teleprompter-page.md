@@ -13,7 +13,7 @@ fun enterTeleprompterPage()
 
 ## 概要
 
-テレプロンプトページを開く。原稿は sendTeleprompterContent で送る。開く前に送った原稿は表示されない。
+テレプロンプターの画面を開きます。原稿は画面を開いてから `sendTeleprompterContent()` で送ってください。
 
 ## 戻り値
 

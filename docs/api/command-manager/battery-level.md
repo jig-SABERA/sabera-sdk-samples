@@ -13,11 +13,11 @@ val batteryLevel: StateFlow<Int?>
 
 ## 概要
 
-グラスのバッテリー残量を 0〜100 のパーセントで通知する。未取得・切断時や範囲外の値を受信した場合は null。接続すると SDK が一度状態を要求するので、購読するだけでよい。再取得する場合は requestSystemStatus を呼ぶ。
+アプリでグラスのバッテリー残量を監視できます。取り直す場合は `requestSystemStatus()` を呼んでください。
 
 ## 戻り値
 
-`StateFlow<Int?>`
+`StateFlow<Int?>`。残量は 0〜100 パーセントです。未取得、切断中、範囲外の値を受け取った場合は `null` です。
 
 ## 使用例
 
