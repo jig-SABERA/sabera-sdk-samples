@@ -7,7 +7,7 @@ has_children: true
 
 # GlassManager
 
-デバイスの探索・接続・切断を担う。`getGlassManager(context)` で取得する。
+グラスの探索、接続、切断を管理します。`getGlassManager(context)` で取得できます。
 
 | メソッド | シグネチャ |
 |---|---|

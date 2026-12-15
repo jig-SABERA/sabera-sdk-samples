@@ -7,7 +7,7 @@ has_children: true
 
 # SdkActivityHost
 
-Activity を必要とする処理を差し込むシングルトン（Android のみ）。
+Android で、`Activity` が必要な処理をアプリ側に任せるためのシングルトンです。
 
 | メソッド | シグネチャ |
 |---|---|

@@ -36,7 +36,7 @@ SPEC = [
         "dir": "glasses-sdk",
         "title": "GlassesSDK",
         "nav_order": 1,
-        "summary": "SDK 全体の初期設定を行うシングルトン。`Application.onCreate()` で呼ぶ。",
+        "summary": "SDK 全体を設定するシングルトンです。Android では `Application.onCreate()` など、アプリの起動時に設定します。",
         "methods": [
             m(
                 "setLogger",
@@ -67,7 +67,7 @@ SPEC = [
         "dir": "glass-manager",
         "title": "GlassManager",
         "nav_order": 2,
-        "summary": "デバイスの探索・接続・切断を担う。`getGlassManager(context)` で取得する。",
+        "summary": "グラスの探索、接続、切断を管理します。`getGlassManager(context)` で取得できます。",
         "methods": [
             m(
                 "getGlassManager",
@@ -187,7 +187,7 @@ SPEC = [
         "dir": "glass-client",
         "title": "GlassClient",
         "nav_order": 3,
-        "summary": "接続済みの1台を表す。`GlassManager.connectedDevice` から得る。",
+        "summary": "1台のグラスと通信するクライアントです。接続済みのクライアントは `GlassManager.connectedDevice` から取得できます。",
         "methods": [
             m("connected", "val connected: StateFlow<Boolean>", returns="StateFlow<Boolean>",
               summary="グラスとつながっている間 true。切断で false に戻る。"
@@ -219,7 +219,8 @@ SPEC = [
         "dir": "command-manager",
         "title": "CommandManager",
         "nav_order": 4,
-        "summary": "グラス側の画面遷移・コンテンツ送信・イベント購読。`GlassClient.createCommandManager()` で作る。",
+        "summary": "グラスの画面を切り替えたり、コンテンツを送信したり、イベントを購読したりする API です。"
+                   "`GlassClient.createCommandManager()` で取得できます。",
         "methods": [
             m("connected", "val connected: StateFlow<Boolean>", returns="StateFlow<Boolean>",
               summary="グラスとつながっている間 true。GlassClient.connected と同じ状態を返す。"
@@ -715,7 +716,7 @@ SPEC = [
         "dir": "sdk-activity-host",
         "title": "SdkActivityHost",
         "nav_order": 5,
-        "summary": "Activity を必要とする処理を差し込むシングルトン（Android のみ）。",
+        "summary": "Android で、`Activity` が必要な処理をアプリ側に任せるためのシングルトンです。",
         "methods": [
             m(
                 "showBleDeviceSelectionDialog",
@@ -728,7 +729,7 @@ SPEC = [
         "dir": "sdk-device-persistence",
         "title": "SdkDevicePersistence",
         "nav_order": 6,
-        "summary": "最後に接続したデバイスの保存先。アプリ側が実装する SPI。",
+        "summary": "前回接続したデバイス ID の保存先をアプリで指定するためのインターフェースです。",
         "methods": [
             m("lastDeviceId", "var lastDeviceId: String?", returns="String?"),
         ],
@@ -737,7 +738,7 @@ SPEC = [
         "dir": "ble",
         "title": "BLE (Android)",
         "nav_order": 7,
-        "summary": "Companion Device Manager 周り。Android 固有。",
+        "summary": "Android の Companion Device Manager と連携する API です。",
         "methods": [
             m(
                 "BleCompanionDeviceService.connectToLastDevice",
@@ -880,9 +881,8 @@ def api_index():
         "",
         f"# {API_TITLE}",
         "",
-        "Sabera App SDK (Kotlin) の公開 API。Android / iOS に対応。",
-        "",
-        "SDK の変更点は[更新履歴](../api-history.md)にまとめてある。",
+        "SABERA App SDK が Android と iOS 向けに公開している Kotlin API です。"
+        "[更新履歴](../api-history.md)で SDK の変更点を確認できます。",
         "",
         "| 型 | 説明 |",
         "|---|---|",

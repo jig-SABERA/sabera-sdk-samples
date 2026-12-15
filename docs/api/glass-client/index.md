@@ -7,7 +7,7 @@ has_children: true
 
 # GlassClient
 
-接続済みの1台を表す。`GlassManager.connectedDevice` から得る。
+1台のグラスと通信するクライアントです。接続済みのクライアントは `GlassManager.connectedDevice` から取得できます。
 
 | メソッド | シグネチャ |
 |---|---|

@@ -7,7 +7,7 @@ has_children: true
 
 # BLE (Android)
 
-Companion Device Manager 周り。Android 固有。
+Android の Companion Device Manager と連携する API です。
 
 | メソッド | シグネチャ |
 |---|---|
