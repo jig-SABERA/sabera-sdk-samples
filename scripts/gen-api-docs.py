@@ -170,7 +170,7 @@ SPEC = [
         "summary": "1台のグラスと通信するクライアントです。接続済みのクライアントは `GlassManager.connectedDevice` から取得できます。",
         "methods": [
             m("connected", "val connected: StateFlow<Boolean>", returns="StateFlow<Boolean>",
-              summary="コマンドを送る前に、グラスとの接続を確認するときに使います。未接続の間は、送信メソッドを呼んでもコマンドを送りません。"),
+              summary="個々のグラスの接続状態を監視できます。アプリの現在の接続先を知りたいときは `GlassManager.connectedDevice` を使います。"),
             m("deviceName", "val deviceName: String?", returns="String?",
               summary="アプリの画面にグラスの機器名を表示するときに使います。"),
             m("deviceIdentifier", "val deviceIdentifier: String", returns="String",
@@ -554,7 +554,8 @@ SPEC = [
               summary="全設定値の送信をグラスに要求する。応答は parseResponse で受ける。",
               related=["sendSetting", "parseResponse"]),
             m("startImuData", "fun startImuData()",
-              summary="6DoF のデータ送信を開始します。値は `imuData` で受け取れます。ファームウェアの `FEATURE_VERSION` 1.2.0 以上が必要です。切断するとグラスが送信を止めるため、再接続後も受け取るには、改めて呼んでください。",
+              summary="グラスからアプリへの 6DoF データの送信を始めます。データは `imuData` で受け取れます。",
+              note="切断するとグラスは送信を止めます。再接続後も受け取るには、もう一度呼んでください。[対応ファームウェア](../../pages/index.md#対応ファームウェア)を参照してください。",
               related=["imuData", "stopImuData"]),
             m("stopImuData", "fun stopImuData()",
               summary="6DoF の送信を止める。",

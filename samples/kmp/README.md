@@ -11,6 +11,7 @@ Android / iOSで同じ `shared/src/commonMain` の画面を使う。
 - Android Studio
 - Android 実機 (BLE 必須、エミュレータ不可)
 - SDK は `https://sdk.sabera.glass/maven` から認証なしで取得する
+- IMU・分割レイアウト・キャンバスの [対応ファームウェア](../../docs/pages/index.md#対応ファームウェア)
 
 ## ビルド・実行
 

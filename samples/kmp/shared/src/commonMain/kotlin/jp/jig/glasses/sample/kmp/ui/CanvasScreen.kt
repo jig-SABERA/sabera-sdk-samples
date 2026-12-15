@@ -197,7 +197,7 @@ fun CanvasScreen(client: GlassClient, onBack: () -> Unit) {
                 .verticalScroll(rememberScrollState()),
         ) {
             Text(
-                "送るだけでキャンバス画面に移る。FEATURE_VERSION 2.1.0 以上のファームが対象。",
+                "送るだけでキャンバス画面に移る。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
@@ -288,8 +288,7 @@ fun CanvasScreen(client: GlassClient, onBack: () -> Unit) {
 
             Text("画像", style = MaterialTheme.typography.titleMedium)
             Text(
-                "id ごとに8枚まで置ける。テキストの背面に描かれる。" +
-                    "FEATURE_VERSION 2.2.0 以上のファームが対象。",
+                "id ごとに8枚まで置ける。テキストの背面に描かれる。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Text(
@@ -388,8 +387,7 @@ fun CanvasScreen(client: GlassClient, onBack: () -> Unit) {
             Text("アニメーション", style = MaterialTheme.typography.titleMedium)
             Text(
                 "アニメと静的な画像はバッファを共有していて同時に置けないので、" +
-                    "静止画と動画を1枚のコマに並べて描いてから流す。テキスト要素は別に置ける。" +
-                    "FEATURE_VERSION 2.3.0 以上のファームが対象。",
+                    "静止画と動画を1枚のコマに並べて描いてから流す。テキスト要素は別に置ける。",
                 style = MaterialTheme.typography.bodySmall,
             )
             Spacer(Modifier.height(8.dp))
