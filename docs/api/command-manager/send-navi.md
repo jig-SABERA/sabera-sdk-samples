@@ -35,9 +35,9 @@ fun sendNavi(
 | `distanceText` | `String` | 次のポイントまでの距離。「300m」など |
 | `estimatedArrivalText` | `String` | 予想到着時刻 |
 | `timeAndDistanceText` | `String` | 画面左下に出す残り時間と距離 |
-| `bitmapWidth` | `Int?` | 地図画像の幅。255まで。`grayscale` があるときは必須 |
-| `bitmapHeight` | `Int?` | 地図画像の高さ。255まで。`grayscale` があるときは必須 |
-| `grayscale` | `ByteArray?` | 地図画像。形式は `sendImage()` と同じ。長さは `bitmapWidth * bitmapHeight` 以上 |
+| `bitmapWidth` | `Int?` | 小型地図の幅（ピクセル） |
+| `bitmapHeight` | `Int?` | 小型地図の高さ（ピクセル） |
+| `grayscale` | `ByteArray?` | 小型地図の画素データ。形式は `sendImage()` と同じです。<br>地図を付ける場合は、幅と高さに正の値を指定してください。いずれかの寸法が未指定か255ピクセルを超える場合、または画素データが `bitmapWidth * bitmapHeight` バイト未満の場合、SDK は送信を拒否します。<br>地図を付けない場合は、両寸法と画素データを省略できます。`grayscale` が `null` なら、SDK は寸法を渡されても送信データに含めません。 |
 
 ## 戻り値
 
@@ -46,7 +46,15 @@ fun sendNavi(
 ## 使用例
 
 <!-- snippet: CommandManager.sendNavi -->
-<!-- WIP -->
+```kotlin
+commandManager.sendNavi(
+    maneuverIcon = CommandManager.ManeuverIcon.TURN_RIGHT,
+    instructionText = "次の交差点を右折",
+    distanceText = "200m",
+    estimatedArrivalText = "12:34",
+    timeAndDistanceText = "10分 / 1.2km",
+)
+```
 <!-- /snippet -->
 
 ## 関連

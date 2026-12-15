@@ -40,7 +40,7 @@ commandManager.sendNaviStatus(CommandManager.NaviStatus.ARRIVED)
 | `START` | 案内中。`sendNavi()` の内容が出るのはこの状態のときだけ |
 | `ARRIVED` | 到着 |
 
-`sendNavi()` では案内に地図を添えられます。全体ルートなどの大きな地図には `sendNaviLargeImage()` を使ってください。[キャンバスの制限](canvas.md#制限)も参照してください。
+案内に添える地図の寸法とデータ形式は [`sendNavi()` の引数](../api/command-manager/send-navi.md#引数)を参照してください。全体ルートなどの大きな地図には `sendNaviLargeImage()` を使ってください。[キャンバスの制限](canvas.md#制限)も参照してください。
 
 ## 方位を送り続ける
 

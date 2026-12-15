@@ -21,9 +21,7 @@ fun sendImage(width: Int, height: Int, grayscale: ByteArray)
 |---|---|---|
 | `width` | `Int` | 画像の幅（ピクセル） |
 | `height` | `Int` | 画像の高さ（ピクセル） |
-| `grayscale` | `ByteArray` | 1画素1バイトのグレースケール（輝度 0〜255）。左上から行優先に並べ、長さは `width * height` 以上 |
-
-画像の幅、高さは各196ピクセルまでです。超えた画像はグラスに表示されません。
+| `grayscale` | `ByteArray` | 1画素1バイトのグレースケール（輝度 0〜255）。左上から行優先に並べ、長さは `width * height` 以上です。<br>幅と高さは各1〜196ピクセルです。範囲外の寸法や、長さが足りない画素データは SDK が送信前に拒否します。 |
 
 ## 戻り値
 

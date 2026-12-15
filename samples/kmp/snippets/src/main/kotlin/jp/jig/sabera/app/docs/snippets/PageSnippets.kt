@@ -139,6 +139,18 @@ internal object PageSnippets {
         // #endsnippet
     }
 
+    fun navigationWithoutMap(commandManager: CommandManager) {
+        // #snippet CommandManager.sendNavi
+        commandManager.sendNavi(
+            maneuverIcon = CommandManager.ManeuverIcon.TURN_RIGHT,
+            instructionText = "次の交差点を右折",
+            distanceText = "200m",
+            estimatedArrivalText = "12:34",
+            timeAndDistanceText = "10分 / 1.2km",
+        )
+        // #endsnippet
+    }
+
     fun angleAdjustment(commandManager: CommandManager) {
         // #snippet pages.angle-adjustment
         commandManager.enterGlassAngleAdjustmentPage()
