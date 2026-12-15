@@ -28,4 +28,4 @@ commandManager.sendEmptyScreenContent("好きな文字列をそのまま出せ�
 ## 関連 API
 
 - `enterEmptyScreenPage()`
-- `sendEmptyScreenContent(content: String)`
+- `sendEmptyScreenContent()`

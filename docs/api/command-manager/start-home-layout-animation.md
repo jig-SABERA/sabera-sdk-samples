@@ -13,7 +13,7 @@ fun startHomeLayoutAnimation(x: Int, y: Int, width: Int, height: Int, intervalMs
 
 ## 概要
 
-ホーム画面でアニメーションを再生する位置、寸法、間隔を指定します。
+ホーム画面にアニメーションを表示する準備をします。
 
 {: .note }
 > 再生用のバッファを他の画面と共有するため、ホーム画面を離れる前に停止してください。

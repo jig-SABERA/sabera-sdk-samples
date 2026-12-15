@@ -20,9 +20,7 @@ commandManager.sendImage(width = 196, height = 196, grayscale = grayscale)
 ```
 <!-- /snippet -->
 
-リサイズ済みのグレースケールを、1画素1バイトで左上から行優先に並べます。輝度は 0〜255 のまま渡せます。SDK がグラスの読み取る 3 ビットへの量子化と RLE 圧縮を行います。
-
-196 × 196 ピクセルを超える画像はグラスに表示されません。送る前にアプリで縮小してください。
+画像は送る前にアプリで縮小し、グレースケールに変換してください。寸法の上限と画素の並べ方は `sendImage()` の引数を参照してください。グラス向けの量子化と RLE 圧縮は SDK が行います。
 
 ## 使い分け
 
@@ -35,4 +33,4 @@ commandManager.sendImage(width = 196, height = 196, grayscale = grayscale)
 ## 関連 API
 
 - `enterImageDisplayPage()`
-- `sendImage(width: Int, height: Int, grayscale: ByteArray)`
+- `sendImage()`

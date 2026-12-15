@@ -40,13 +40,11 @@ commandManager.sendNaviStatus(CommandManager.NaviStatus.ARRIVED)
 | `START` | 案内中。`sendNavi()` の内容が出るのはこの状態のときだけ |
 | `ARRIVED` | 到着 |
 
-`sendNavi()` の地図は省略できます。地図を渡す場合は、`bitmapWidth` と `bitmapHeight` も指定します。幅、高さともに255が上限です。全体ルートなど大きな画像は `sendNaviLargeImage()` で送ります。グラスは全体ルートと [キャンバス](canvas.md) の画像に同じバッファを使います。
-
-言語コードは `"JPN"` や `"ENG"` などの3文字です。到着時刻などのラベルが切り替わります。画面や表示状態は変わりません。
+`sendNavi()` では案内に地図を添えられます。全体ルートなどの大きな地図には `sendNaviLargeImage()` を使ってください。[キャンバスの制限](canvas.md#制限)も参照してください。
 
 ## 方位を送り続ける
 
-グラスは磁力計を持たないため、案内中は数秒おきに `sendNaviCourse()` でスマートフォンの GPS 進行方向を送ってください。グラスは受け取った値を使ってジャイロのずれを補正します。北を0度として時計回りで、0度以上360度未満の値を指定します。
+グラスは磁力計を持たないため、案内中は数秒おきに `sendNaviCourse()` でスマートフォンの GPS 進行方向を送ってください。グラスは受け取った値を使ってジャイロのずれを補正します。方位の指定方法は `sendNaviCourse()` の引数を参照してください。
 
 ## やめる
 
@@ -55,8 +53,8 @@ commandManager.sendNaviStatus(CommandManager.NaviStatus.ARRIVED)
 ## 関連 API
 
 - `enterNavigationPage()`
-- `sendNaviLanguage(languageCode: String)`
-- `sendNaviStatus(status: CommandManager.NaviStatus)`
-- `sendNavi(maneuverIcon: CommandManager.ManeuverIcon, instructionText: String, distanceText: String, estimatedArrivalText: String, timeAndDistanceText: String, bitmapWidth: Int?, bitmapHeight: Int?, grayscale: ByteArray?)`
-- `sendNaviLargeImage(width: Int, height: Int, grayscale: ByteArray)`
-- `sendNaviCourse(courseDegrees: Double)`
+- `sendNaviLanguage()`
+- `sendNaviStatus()`
+- `sendNavi()`
+- `sendNaviLargeImage()`
+- `sendNaviCourse()`

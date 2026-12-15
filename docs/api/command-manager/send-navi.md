@@ -22,7 +22,9 @@ fun sendNavi(
 
 ## 概要
 
-ナビの案内情報を送ります。先に `sendNaviStatus()` に `START` を渡してください。地図画像は `sendImage()` と同じく、1画素1バイトで左上から行優先に並べたグレースケールです。SDK が 3 ビットへの量子化と RLE 圧縮を行います。
+次の曲がり角など、現在の案内を更新します。
+
+案内を表示する条件は[ナビを開いて送る手順](../../pages/navigation.md#開いて送る)を参照してください。
 
 ## 引数
 
@@ -35,7 +37,7 @@ fun sendNavi(
 | `timeAndDistanceText` | `String` | 画面左下に出す残り時間と距離 |
 | `bitmapWidth` | `Int?` | 地図画像の幅。255まで。`grayscale` があるときは必須 |
 | `bitmapHeight` | `Int?` | 地図画像の高さ。255まで。`grayscale` があるときは必須 |
-| `grayscale` | `ByteArray?` | 地図画像。長さは `bitmapWidth * bitmapHeight` 以上 |
+| `grayscale` | `ByteArray?` | 地図画像。形式は `sendImage()` と同じ。長さは `bitmapWidth * bitmapHeight` 以上 |
 
 ## 戻り値
 

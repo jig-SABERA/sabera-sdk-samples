@@ -13,7 +13,7 @@ fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?, scope: Co
 
 ## 概要
 
-`BleDeviceSelector.showDialog()` が開いたデバイス選択画面の結果を処理します。選択されたグラスへの接続と登録の処理を進め、`showDialog()` に渡したコールバックにデバイス ID を返します。選択がキャンセルされた場合や結果からデバイスを取得できない場合は `null` を渡します。
+Android のデバイス選択結果を受け取り、選んだグラスへの接続と登録を進めます。選択結果は `BleDeviceSelector.showDialog()` に渡したコールバックで通知します。
 
 ## 引数
 

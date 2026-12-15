@@ -14,19 +14,19 @@ val commandManager = client.createCommandManager()
 
 ## ページ一覧
 
-| ページ | 開き方 | 主に送るもの | 必要なファームウェア |
-|---|---|---|---|
-| [テレプロンプター](teleprompter.md) | `enterTeleprompterPage()` | 原稿・再生状態・経過時間 | — |
-| [翻訳](translate.md) | `enterTranslatePage()` | 言語ペア・訳文 | — |
-| [AI アシスタント](ai-chat.md) | `enterAiChatPage()` | 吹き出しの本文・生成状態 | — |
-| [汎用テキスト表示](text.md) | `enterEmptyScreenPage()` | 本文 | — |
-| [画像表示](image.md) | `enterImageDisplayPage()` | 196 × 196 ピクセルまでの画像 | — |
-| [分割レイアウト](layout.md) | `sendLayout()` | 分割と領域ごとのテキスト | 1.2.0 |
-| [自由配置キャンバス](canvas.md) | `sendCanvas()` | 座標指定のテキストと画像 | 1.2.0 |
-| [ナビ](navigation.md) | `enterNavigationPage()` | 案内情報・進行方向・地図画像 | — |
-| [調整・デバッグ](adjust.md) | `enterGlassAngleAdjustmentPage()` など | 傾きのしきい値・調整画像 | — |
+| ページ | 開き方 | 主に送るもの |
+|---|---|---|
+| [テレプロンプター](teleprompter.md) | `enterTeleprompterPage()` | 原稿・再生状態・経過時間 |
+| [翻訳](translate.md) | `enterTranslatePage()` | 言語ペア・訳文 |
+| [AI アシスタント](ai-chat.md) | `enterAiChatPage()` | 吹き出しの本文・生成状態 |
+| [汎用テキスト表示](text.md) | `enterEmptyScreenPage()` | 本文 |
+| [画像表示](image.md) | `enterImageDisplayPage()` | 画像 |
+| [分割レイアウト](layout.md) | `sendLayout()` | 分割と領域ごとのテキスト |
+| [自由配置キャンバス](canvas.md) | `sendCanvas()` | 座標指定のテキストと画像 |
+| [ナビ](navigation.md) | `enterNavigationPage()` | 案内情報・進行方向・地図画像 |
+| [調整・デバッグ](adjust.md) | `enterGlassAngleAdjustmentPage()` など | 傾きのしきい値・調整画像 |
 
-指定のバージョンより古いファームウェアでは、コマンドを送っても画面や状態は変わりません。
+ファームウェアの要件は各ページに記載しています。要件を満たさないグラスでは、コマンドが画面や状態に反映されません。
 
 ## 共通の約束
 
@@ -43,4 +43,4 @@ commandManager.enterHomePage()
 ```
 <!-- /snippet -->
 
-原稿や本文のように分割送信できるコマンドには、長文を渡せます。分割レイアウトとキャンバスのテキストは1パケットで送るため、合計190バイト程度が上限です。
+分割レイアウトとキャンバスのテキストは1パケットで送ります。上限は各ページの「制限」を参照してください。

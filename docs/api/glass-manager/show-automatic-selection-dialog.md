@@ -17,24 +17,20 @@ suspend fun showAutomaticSelectionDialog(
 
 ## 概要
 
-OS のデバイス選択画面を開き、選ばれたグラスのクライアントを返します。選ばれなかった場合は `null` を返します。
-Android では、`SdkActivityHost.showBleDeviceSelectionDialog` に設定した処理に選択を任せます。サンプルで使う
-`BleDeviceSelector` は選択後に接続と登録まで行います。iOS では SDK が接続を始めます。接続完了は `connectedDevice` で確認できます。
+OS のデバイス選択画面を使って、接続先のグラスを選びます。
 
-1.1.2 以降では、iOS で接続を始める直前に行う処理を `beforeConnect` に指定できます。
-登録済みのアクセサリに接続するときも、この処理を呼びます。`false` を返すと接続を中止し、`null` を返します。
-Android では `beforeConnect` を呼びません。どちらの OS でも `context` だけで呼べます。
+Android では `SdkActivityHost.showBleDeviceSelectionDialog` に選択を任せます。サンプルの `BleDeviceSelector` は選択後の接続と登録も引き受けます。iOS では SDK が接続を始めます。接続完了は `connectedDevice` で確認してください。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
 | `context` | `PlatformContext` | Android は Activity。iOS は `PlatformContext` のサブクラスのインスタンス |
-| `beforeConnect` | `suspend () -> Boolean` | iOS の接続開始前の確認。true で続行、false で中止 |
+| `beforeConnect` | `suspend () -> Boolean` | iOS で接続を始める直前に呼ぶ処理。登録済みのグラスへの接続時も呼びます。`true` で続行、`false` で中止します。Android では呼ばれません。どちらの OS でも省略できます。 |
 
 ## 戻り値
 
-`GlassClient?`
+`GlassClient?`。選択されたグラスのクライアントです。選択されなかった場合や `beforeConnect` で接続を中止した場合は `null` です。
 
 ## 使用例
 

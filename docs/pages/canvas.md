@@ -6,7 +6,7 @@ nav_order: 7
 
 # 自由配置キャンバス
 
-座標を指定してテキストと画像を置く画面です。キャンバスは 576 × 360 ピクセルで、左上が原点です。画像も含め、ファームウェア 1.2.0 以上で使えます。
+座標を指定してテキストや画像を組み合わせる画面です。ファームウェアの `FEATURE_VERSION` 1.2.0 以上が必要です。
 
 ## 開いて送る
 
@@ -31,19 +31,17 @@ commandManager.closeCanvas()
 ```
 <!-- /snippet -->
 
-`sendCanvas()` は既存の要素をすべて消してから、渡した要素を並べます。一部だけ更新する場合は `sendCanvasElements()` を使ってください。既存の ID を指定すると座標とサイズも置き換わります。空のテキストを送ると、その ID の要素が消えます。
-
-はみ出した矩形は端で切り取られ、キャンバスの外の要素は描かれません。テキストは矩形内で左揃えに折り返し、はみ出した分は表示しません。
+表示を作り直すには `sendCanvas()`、テキストの一部だけを更新する場合は `sendCanvasElements()` を使ってください。既存の ID を指定すると座標とサイズも置き換わります。空のテキストで要素を消すこともできます。キャンバスを閉じている場合は、`sendCanvasElements()` でも開きます。
 
 ## 画像を置く
 
-`sendCanvasImage()` に渡す `grayscale` は、画像表示の画面と同じく、1画素1バイトで左上から行優先に並べます。SDK が量子化と圧縮を行います。同じ ID に送ると座標ごと置き換わり、`removeCanvasImage()` で1枚ずつ削除できます。画像はテキスト要素の背面に描くため、画像にキャプションを重ねられます。
+`sendCanvasImage()` に `sendImage()` と同じ形式のグレースケール画像を渡します。SDK が量子化と圧縮を行います。削除には `removeCanvasImage()` を使ってください。画像はテキスト要素の背面に描くため、キャプションを重ねられます。
 
 SDK は画像を数百バイトずつに分けて送るため、大きな画像ほど表示まで時間がかかります。続けて呼んでも1枚ずつ順に送り切ります。
 
 ## 動画を流す
 
-`startCanvasAnimation()` で寸法と再生間隔を指定し、`sendCanvasAnimationFrame()` でフレームを1枚ずつ送ります。ファームウェア 1.2.0 以上が必要です。
+`startCanvasAnimation()` で寸法と再生間隔を指定し、`sendCanvasAnimationFrame()` でフレームを送ります。SDK はフレームを呼び出し順に1枚ずつ転送します。
 
 ```kotlin
 // 128x96 をキャンバス中央に、1コマ100msで流すと宣言する
@@ -63,16 +61,18 @@ commandManager.stopCanvasAnimation()
 
 ## 制限
 
-| 対象 | 上限 |
+次の項目は Bluetooth コマンド仕様で確認できます。
+
+| 確認すること | 参照先 |
 |---|---|
-| テキスト要素 | id 0..7 の8個 |
-| 画像 | id 0..7 の8枚 |
-| テキストの合計 | 190バイト程度（分割送信できない） |
-| 画像のバッファ | 置いてある画像の `width * height * 2` の合計 + 受信中の圧縮データが 380,000 バイトまで |
+| キャンバスの寸法・座標の原点・ID の範囲 | [キャンバス](../bluetooth-commands/tx-1b.md) |
+| テキストの長さ・折り返し | [テキスト要素](../bluetooth-commands/tx-1b.md#テキスト要素type-02) |
+| 静止画像の寸法・バッファの容量 | [画像](../bluetooth-commands/tx-1b.md#画像type-03) |
+| 動画の寸法・再生間隔 | [アニメーション開始](../bluetooth-commands/tx-1b.md#アニメーション開始type-04) |
 
-192 × 192 ピクセルなら5枚が目安です。テキストが1パケットに収まらない場合は `sendCanvasElements()` で1要素ずつ追加できます。
+複数のテキスト要素が1パケットに収まらない場合は `sendCanvasElements()` で1要素ずつ追加できます。静止画像は 192 × 192 ピクセルなら5枚が目安です。
 
-画像バッファはナビの全体ルート画像と共有するため、ナビ表示中はキャンバスに画像を表示できません。
+画像バッファをナビの全体ルート画像と共有するため、ナビ表示中はキャンバスの静止画像も動画も表示できません。
 
 ## 消す・やめる
 
@@ -80,12 +80,12 @@ commandManager.stopCanvasAnimation()
 
 ## 関連 API
 
-- `sendCanvas(elements: List<CommandManager.CanvasElement>)`
-- `sendCanvasElements(elements: List<CommandManager.CanvasElement>)`
-- `sendCanvasImage(id: Int, x: Int, y: Int, width: Int, height: Int, grayscale: ByteArray)`
-- `removeCanvasImage(id: Int)`
-- `startCanvasAnimation(x: Int, y: Int, width: Int, height: Int, intervalMs: Int)`
-- `sendCanvasAnimationFrame(width: Int, height: Int, grayscale: ByteArray)`
+- `sendCanvas()`
+- `sendCanvasElements()`
+- `sendCanvasImage()`
+- `removeCanvasImage()`
+- `startCanvasAnimation()`
+- `sendCanvasAnimationFrame()`
 - `stopCanvasAnimation()`
 - `clearCanvas()`
 - `closeCanvas()`

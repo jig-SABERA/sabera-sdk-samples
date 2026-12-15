@@ -14,7 +14,7 @@ fun setMicChannel(channel: Int?)
 
 ## 概要
 
-`openGlassMic()` でマイクを開くときに使うチャンネルを設定します。現在の設定は `micChannel` で確認し、変更するときは `setMicChannel()` を呼びます。通常のクライアントの初期値は `2` です。
+`openGlassMic()` が使うマイクのチャンネルを管理します。通常のクライアントの初期値は `2` です。
 
 ## 引数
 

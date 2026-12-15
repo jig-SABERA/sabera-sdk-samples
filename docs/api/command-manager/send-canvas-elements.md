@@ -13,7 +13,9 @@ fun sendCanvasElements(elements: List<CommandManager.CanvasElement>)
 
 ## 概要
 
-指定した要素だけを置き直します。すでにある ID を指定すると、座標とサイズも置き換わります。キャンバスを閉じているときは新しく開きます。
+自由配置キャンバスの一部を更新します。
+
+対応ファームウェアと更新時の動作は[自由配置キャンバスの使い方](../../pages/canvas.md)を参照してください。
 
 ## 引数
 

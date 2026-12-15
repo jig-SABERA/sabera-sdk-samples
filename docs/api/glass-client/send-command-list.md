@@ -13,13 +13,13 @@ suspend fun sendCommandList(command: List<ByteArray>)
 
 ## 概要
 
-グラスに複数の Bluetooth コマンドを送ります。リストの先頭から順に `sendCommand()` に渡します。各コマンドの書き込み結果を確認する場合は `sendCommandAndAwaitWrite()` を使います。
+Bluetooth コマンドをまとめて送るときに使います。個別の書き込み結果は `sendCommandAndAwaitWrite()` で確認します。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `command` | `List<ByteArray>` | 送信順に並べた Bluetooth コマンドのパケット |
+| `command` | `List<ByteArray>` | Bluetooth コマンドのパケット。リストの先頭から順に `sendCommand()` に渡します。 |
 
 ## 戻り値
 

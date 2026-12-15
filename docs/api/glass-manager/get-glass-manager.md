@@ -13,7 +13,7 @@ fun getGlassManager(context: PlatformContext): GlassManager
 
 ## 概要
 
-グラスの接続を管理する `GlassManager` を取得します。Android でも iOS でも、同じアプリの実行中は呼び出すたびに同じインスタンスを返します。
+アプリからグラスの接続を管理するときに使います。
 
 ## 引数
 
@@ -23,7 +23,7 @@ fun getGlassManager(context: PlatformContext): GlassManager
 
 ## 戻り値
 
-接続を管理する `GlassManager` です。
+`GlassManager`。Android、iOS ともに、同じアプリの実行中は同じインスタンスを返します。
 
 ## 使用例
 

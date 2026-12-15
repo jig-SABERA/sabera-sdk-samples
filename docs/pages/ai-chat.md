@@ -10,11 +10,11 @@ nav_order: 3
 
 ## 開く
 
-グラスは画面を開くときに、言語に合うフォントを選びます。`sendAiChatLanguage()` を送ってから `enterAiChatPage()` を呼んでください。言語コードは `"JPN"`、`"ENG"`、`"CHS"`、`"CHT"` などの3文字です。
+グラスは画面を開くときに、言語に合うフォントを選びます。`sendAiChatLanguage()` を送ってから `enterAiChatPage()` を呼んでください。言語コードは `sendAiChatLanguage()` の引数を参照してください。
 
 ## 吹き出しを送る
 
-`sendAiChatSenderText()` は吹き出しの話し手と本文を送ります。質問には `USER`、回答には `AI` を指定します。`AI` のときに `model` を渡すと、モデル名も表示します。
+質問や回答の吹き出しを追加するには `sendAiChatSenderText()` を使います。
 
 回答を送り始める前に `sendAiChatSenderStatus()` で `AI` と `GENERATING` を送ります。回答を送り終えたら `sendAiChatStatus(COMPLETE)` を呼んでください。それまでグラスは生成中と表示します。
 
@@ -44,17 +44,17 @@ commandManager.clearAiChat()
 ```
 <!-- /snippet -->
 
-`clearAiChat()` はファームウェア 1.1.0 以降で使えます。それより前のバージョンでは表示が残るため、`clearAiChatLegacy()` で改行を送り、表示を空にしてください。
+`clearAiChat()` はファームウェアの `FEATURE_VERSION` 1.1.0 以降で使えます。それより前のバージョンでは表示が残るため、`clearAiChatLegacy()` で改行を送り、表示を空にしてください。
 
 ページを離れるときは `enterHomePage()` を呼びます。
 
 ## 関連 API
 
-- `sendAiChatLanguage(languageCode: String)`
+- `sendAiChatLanguage()`
 - `enterAiChatPage()`
-- `sendAiChatSenderText(sender: CommandManager.AiChatSender, text: String, model: CommandManager.AiChatModel?)`
-- `sendAiChatSenderStatus(sender: CommandManager.AiChatSender, status: CommandManager.AiChatStatus, model: CommandManager.AiChatModel?)`
-- `sendAiChatStatus(status: CommandManager.AiChatStatus)`
-- `sendAiChatText(text: String)`
+- `sendAiChatSenderText()`
+- `sendAiChatSenderStatus()`
+- `sendAiChatStatus()`
+- `sendAiChatText()`
 - `clearAiChat()`
 - `clearAiChatLegacy()`

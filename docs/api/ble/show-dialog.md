@@ -13,7 +13,10 @@ fun showDialog(scope: CoroutineScope, singleTarget: Boolean, callback: (String?)
 
 ## 概要
 
-Android の Companion Device Manager を使って、接続するグラスを選ぶ画面を開きます。`Activity` のコンテキストで `BleDeviceSelector` を作り、画面から戻ったら同じインスタンスの `BleDeviceSelector.onActivityResult()` に結果を渡してください。
+Android の Companion Device Manager で接続先のグラスを選びます。
+
+{: .note }
+> `BleDeviceSelector` は `Activity` のコンテキストで作ります。選択画面から戻ったら、同じインスタンスの `BleDeviceSelector.onActivityResult()` に結果を渡してください。
 
 ## 引数
 

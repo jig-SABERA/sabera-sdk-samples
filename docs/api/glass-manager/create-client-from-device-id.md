@@ -13,13 +13,13 @@ fun createClientFromDeviceID(deviceId: String): GlassClient?
 
 ## 概要
 
-デバイス ID からグラスのクライアントを取得します。接続も行う場合は、取得したクライアントを `connect()` に渡します。
+既知のデバイス ID からグラスを扱うときに使います。接続するには `connect()` を呼びます。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `deviceId` | `String` | `deviceIdentifier` で取得できるデバイス ID。Android は MAC アドレス、iOS は UUID |
+| `deviceId` | `String` | `GlassClient.deviceIdentifier` で取得したデバイス ID |
 
 ## 戻り値
 

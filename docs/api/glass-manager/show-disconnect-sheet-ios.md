@@ -13,7 +13,7 @@ suspend fun showDisconnectSheetIOS(): Boolean
 
 ## 概要
 
-iOS のアクセサリ登録を削除する画面を開き、操作結果が返るまで待ちます。Android では画面を表示しません。
+iOS のシステム画面でグラスのアクセサリ登録を削除します。
 
 ## 戻り値
 

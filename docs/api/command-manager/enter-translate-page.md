@@ -13,7 +13,7 @@ fun enterTranslatePage()
 
 ## 概要
 
-翻訳の画面を開きます。画面を開いたら、`sendTranslateLanguage()` で言語ペアを送り、`sendTranslateContent()` で本文を送ります。
+翻訳の画面を開きます。言語と訳文を送る手順は [翻訳の使い方](../../pages/translate.md)を参照してください。
 
 ## 戻り値
 

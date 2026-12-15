@@ -13,11 +13,11 @@ val externalDisplayNameChanged: SharedFlow<String>
 
 ## 概要
 
-iOS でグラスの表示名が変更されたときに、新しい名前を受け取れます。Android では通知されません。
+iOS でグラスの表示名に合わせてアプリの表示を更新するときに使います。
 
 ## 戻り値
 
-変更後の表示名を通知する `SharedFlow<String>` です。
+`SharedFlow<String>`。iOS では変更後の表示名を通知します。Android では通知されません。
 
 ## 使用例
 

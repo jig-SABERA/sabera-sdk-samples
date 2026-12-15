@@ -13,7 +13,9 @@ fun sendCanvasAnimationFrame(width: Int, height: Int, grayscale: ByteArray)
 
 ## 概要
 
-`startCanvasAnimation()` で再生を準備してから、フレームを1枚送ります。データは1画素1バイトのグレースケールで、左上から行優先に並べます。輝度は 0〜255 のまま渡せます。SDK が 3 ビット（0〜7）への量子化、RLE 圧縮、分割を行い、呼び出した順に1枚ずつ送り切ります。
+自由配置キャンバスで再生するフレームを送ります。
+
+対応ファームウェアと再生の流れは[自由配置キャンバスの使い方](../../pages/canvas.md)を参照してください。
 
 ## 引数
 
@@ -21,7 +23,7 @@ fun sendCanvasAnimationFrame(width: Int, height: Int, grayscale: ByteArray)
 |---|---|---|
 | `width` | `Int` | 1コマの幅。startCanvasAnimation で宣言した値と揃える |
 | `height` | `Int` | 1コマの高さ。startCanvasAnimation で宣言した値と揃える |
-| `grayscale` | `ByteArray` | 1画素1バイトのグレースケール。長さは width * height 以上 |
+| `grayscale` | `ByteArray` | `sendImage()` と同じ形式のグレースケール。長さは `width * height` 以上 |
 
 ## 戻り値
 

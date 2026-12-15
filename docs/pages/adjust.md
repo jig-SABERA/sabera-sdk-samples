@@ -49,6 +49,6 @@ commandManager.sendAdjust(
 ## 関連 API
 
 - `enterGlassAngleAdjustmentPage()`
-- `sendWakeupTiltThreshold(degrees: Int)`
-- `sendAdjust(status: CommandManager.AdjustStatus, imageType: CommandManager.AdjustImageType)`
+- `sendWakeupTiltThreshold()`
+- `sendAdjust()`
 - `enterImuDebugPage()`

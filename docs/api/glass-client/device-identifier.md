@@ -13,11 +13,11 @@ val deviceIdentifier: String
 
 ## 概要
 
-OS がこのグラスを識別するために使うデバイス ID です。Android では MAC アドレス、iOS では UUID を返します。
+同じグラスを再取得するときなどに使う、OS 上の識別子です。
 
 ## 戻り値
 
-デバイス ID を表す `String` です。
+`String`。Android は MAC アドレス、iOS は UUID です。
 
 ## 使用例
 

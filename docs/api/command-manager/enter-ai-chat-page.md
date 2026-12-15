@@ -13,7 +13,9 @@ fun enterAiChatPage()
 
 ## 概要
 
-AI アシスタントの画面を開きます。本文のフォントは言語で変わるため、画面を開く前に `sendAiChatLanguage()` を呼んでください。吹き出しは `sendAiChatSenderText()` で送ります。
+AI アシスタントの画面を開きます。
+
+言語の設定と吹き出しの送り方は[AI アシスタントの使い方](../../pages/ai-chat.md)を参照してください。
 
 ## 戻り値
 

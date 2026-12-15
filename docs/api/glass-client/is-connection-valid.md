@@ -13,7 +13,7 @@ val isConnectionValid: Boolean
 
 ## 概要
 
-グラスと接続済みで、名前も取得できているかをその時点で判定するプロパティです。接続状態の変化を追うには `GlassClient.connected` を購読します。
+名前の取得も含め、グラスの接続をその場で確認します。接続状態の変化を追うには `GlassClient.connected` を購読します。
 
 ## 戻り値
 

@@ -9,7 +9,7 @@ SABERA App SDK を使って、SABERA グラスと通信するアプリを作り�
 
 ## SDK の取得設定
 
-SDK 1.1.3 以降は [sdk.sabera.glass/maven](https://sdk.sabera.glass/maven) から認証なしで取得できます。
+Android 向けの SDK は [sdk.sabera.glass/maven](https://sdk.sabera.glass/maven) から認証なしで取得できます。過去の版の配布先は [API 更新履歴](api-history.md#112)を参照してください。
 `settings.gradle.kts` の `dependencyResolutionManagement.repositories` に次を追加してください。
 
 ```kotlin

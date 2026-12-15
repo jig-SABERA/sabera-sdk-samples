@@ -6,7 +6,7 @@ nav_order: 6
 
 # 分割レイアウト
 
-画面を等分し、領域ごとにテキストを表示します。ファームウェア 1.2.0 以上が必要です。
+画面を等分し、領域ごとにテキストを表示します。ファームウェアの `FEATURE_VERSION` 1.2.0 以上が必要です。
 
 ## 開いて送る
 
@@ -48,10 +48,10 @@ commandManager.closeLayout()
 
 ## 制限
 
-テキストは分割送信できないため、合計190バイト程度を超える分は届きません。それより多い文字を出したいときは [テレプロンプター](teleprompter.md) を使ってください。
+テキストは分割送信できません。送れる長さは [Bluetooth コマンド仕様](../bluetooth-commands/tx-1a.md)を参照してください。1パケットに収まらない長文を表示したいときは [テレプロンプター](teleprompter.md) を使ってください。
 
 ## 関連 API
 
-- `sendLayout(mode: CommandManager.LayoutMode, texts: Map<Int, String>)`
-- `sendLayoutTexts(texts: Map<Int, String>)`
+- `sendLayout()`
+- `sendLayoutTexts()`
 - `closeLayout()`

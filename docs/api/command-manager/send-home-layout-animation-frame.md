@@ -13,10 +13,7 @@ suspend fun sendHomeLayoutAnimationFrame(width: Int, height: Int, grayscale: Byt
 
 ## 概要
 
-ホーム画面にアニメーションのフレームを送り、グラスでの受け取り結果を返します。
-
-{: .note }
-> グラスが `BUSY` を返す間は、指定した間隔を空けて再送します。上限に達すると `BUSY` を返します。
+ホーム画面で再生するアニメーションのフレームを送ります。
 
 ## 引数
 
@@ -25,12 +22,12 @@ suspend fun sendHomeLayoutAnimationFrame(width: Int, height: Int, grayscale: Byt
 | `width` | `Int` | <!-- WIP --> |
 | `height` | `Int` | <!-- WIP --> |
 | `grayscale` | `ByteArray` | <!-- WIP --> |
-| `intervalMs` | `Int` | <!-- WIP --> |
-| `maxBusyRetries` | `Int` | <!-- WIP --> |
+| `intervalMs` | `Int` | `BUSY` を受け取ってから再送するまでの時間（ミリ秒） |
+| `maxBusyRetries` | `Int` | `BUSY` が続いた場合の再送回数の上限 |
 
 ## 戻り値
 
-`CommandManager.HomeLayoutFrameResult`
+`CommandManager.HomeLayoutFrameResult`。グラスが `BUSY` を返した場合は指定の間隔で再送し、再送回数の上限に達した場合は `BUSY` を返します。
 
 ## 使用例
 
