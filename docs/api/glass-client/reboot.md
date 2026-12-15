@@ -7,20 +7,17 @@ nav_order: 11
 
 # GlassClient.reboot
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 suspend fun reboot()
 ```
 
 ## 概要
 
-<!-- WIP -->
+接続中のグラスに再起動を指示します。グラスの設定を初期化せずに再起動するときに使います。
 
 ## 戻り値
 
-`Unit`
+`Unit`。グラスの再起動完了を待つ処理は含まれません。
 
 ## 使用例
 

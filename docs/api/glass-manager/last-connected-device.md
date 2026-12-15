@@ -7,20 +7,17 @@ nav_order: 3
 
 # GlassManager.lastConnectedDevice
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 val lastConnectedDevice: GlassClient?
 ```
 
 ## 概要
 
-<!-- WIP -->
+前回接続したグラスのクライアントを取得します。iOS ではデバイス ID を保存していても、OS からグラスを取得できないと `null` になります。接続履歴の有無は `hasLastConnectedDevice` で確認してください。
 
 ## 戻り値
 
-`GlassClient?`
+`GlassClient?`。前回接続したグラスを取得できない場合は `null` です。
 
 ## 使用例
 

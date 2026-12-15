@@ -7,22 +7,19 @@ nav_order: 2
 
 # GlassesSDK.setProd
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 fun setProd(isProd: Boolean)
 ```
 
 ## 概要
 
-<!-- WIP -->
+SDK に本番用の設定で動作するかを指定します。既定は本番用です。開発中にパケットの内容など詳しいログが必要なときは `false` を指定します。ログの出力先は `setLogger()` で登録します。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `isProd` | `Boolean` | <!-- WIP --> |
+| `isProd` | `Boolean` | 本番用の動作では `true`、開発用の動作では `false` |
 
 ## 戻り値
 

@@ -7,29 +7,26 @@ nav_order: 3
 
 # BleDeviceSelector.onActivityResult
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?, scope: CoroutineScope): Boolean
 ```
 
 ## 概要
 
-<!-- WIP -->
+`BleDeviceSelector.showDialog()` が開いたデバイス選択画面の結果を処理します。選択されたグラスへの接続と登録の処理を進め、`showDialog()` に渡したコールバックにデバイス ID を返します。選択がキャンセルされた場合や結果からデバイスを取得できない場合は `null` を渡します。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `requestCode` | `Int` | <!-- WIP --> |
-| `resultCode` | `Int` | <!-- WIP --> |
-| `data` | `Intent?` | <!-- WIP --> |
-| `scope` | `CoroutineScope` | <!-- WIP --> |
+| `requestCode` | `Int` | `Activity.onActivityResult()` が受け取ったリクエストコード |
+| `resultCode` | `Int` | 画面の結果コード |
+| `data` | `Intent?` | 選択結果の `Intent`。結果がなければ `null` |
+| `scope` | `CoroutineScope` | 結果を処理するコルーチンのスコープ |
 
 ## 戻り値
 
-`Boolean`
+`Boolean`。デバイス選択用のリクエストコードを処理対象として受け付けた場合は `true`、それ以外は `false` です。選択や接続の成否は、コールバックと接続状態で確認します。
 
 ## 使用例
 

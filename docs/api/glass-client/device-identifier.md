@@ -7,23 +7,21 @@ nav_order: 3
 
 # GlassClient.deviceIdentifier
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
-val deviceIdentifier: String?
+val deviceIdentifier: String
 ```
 
 ## 概要
 
-<!-- WIP -->
+OS がこのグラスを識別するために使うデバイス ID です。Android では MAC アドレス、iOS では UUID を返します。
 
 ## 戻り値
 
-`String?`
+デバイス ID を表す `String` です。
 
 ## 使用例
 
+後から同じグラスのクライアントを取得する場合は、この値を `createClientFromDeviceID()` に渡します。
+
 <!-- snippet: GlassClient.deviceIdentifier -->
-<!-- WIP -->
 <!-- /snippet -->

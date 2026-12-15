@@ -7,20 +7,17 @@ nav_order: 2
 
 # GlassClient.deviceName
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 val deviceName: String?
 ```
 
 ## 概要
 
-<!-- WIP -->
+OS が取得したこのグラスの名前です。画面に機器名を表示するときに使えます。
 
 ## 戻り値
 
-`String?`
+`String?`。名前を取得できていない場合は `null` です。
 
 ## 使用例
 

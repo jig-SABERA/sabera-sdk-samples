@@ -11,12 +11,12 @@ has_children: true
 
 | メソッド | シグネチャ |
 |---|---|
-| [getGlassManager](get-glass-manager.md) | `fun getGlassManager(context: Context): GlassManager` |
+| [getGlassManager](get-glass-manager.md) | `fun getGlassManager(context: PlatformContext): GlassManager` |
 | [connectedDevice](connected-device.md) | `val connectedDevice: StateFlow<GlassClient?>` |
 | [lastConnectedDevice](last-connected-device.md) | `val lastConnectedDevice: GlassClient?` |
 | [hasLastConnectedDevice](has-last-connected-device.md) | `val hasLastConnectedDevice: Boolean` |
 | [selectionDialogPresented](selection-dialog-presented.md) | `val selectionDialogPresented: SharedFlow<Unit>` |
-| [externalDisplayNameChanged](external-display-name-changed.md) | `val externalDisplayNameChanged: SharedFlow<String?>` |
+| [externalDisplayNameChanged](external-display-name-changed.md) | `val externalDisplayNameChanged: SharedFlow<String>` |
 | [showAutomaticSelectionDialog](show-automatic-selection-dialog.md) | `suspend fun showAutomaticSelectionDialog(context: Context): GlassClient? suspend fun showAutomaticSelectionDialog(context: Context, beforeConnect: suspend () -> Boolean): GlassClient?` |
 | [connect](connect.md) | `suspend fun connect(glassClient: GlassClient)` |
 | [disconnect](disconnect.md) | `suspend fun disconnect(glassClient: GlassClient)` |

@@ -13,8 +13,8 @@ has_children: true
 |---|---|
 | [connected](connected.md) | `val connected: StateFlow<Boolean>` |
 | [deviceName](device-name.md) | `val deviceName: String?` |
-| [deviceIdentifier](device-identifier.md) | `val deviceIdentifier: String?` |
-| [isConnectionValid](is-connection-valid.md) | `fun isConnectionValid(): Boolean` |
+| [deviceIdentifier](device-identifier.md) | `val deviceIdentifier: String` |
+| [isConnectionValid](is-connection-valid.md) | `val isConnectionValid: Boolean` |
 | [createCommandManager](create-command-manager.md) | `fun createCommandManager(): CommandManager` |
 | [micChannel](mic-channel.md) | `val micChannel: StateFlow<Int?>`<br>`fun setMicChannel(channel: Int?)` |
 | [sendCommand](send-command.md) | `suspend fun sendCommand(command: ByteArray)` |

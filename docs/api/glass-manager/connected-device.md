@@ -7,20 +7,17 @@ nav_order: 2
 
 # GlassManager.connectedDevice
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
 val connectedDevice: StateFlow<GlassClient?>
 ```
 
 ## 概要
 
-<!-- WIP -->
+今このアプリが接続している1台のグラスを監視できます。コマンドを送るときは、ここから受け取ったクライアントを使います。
 
 ## 戻り値
 
-`StateFlow<GlassClient?>`
+`StateFlow<GlassClient?>`。送受信できるクライアントがない間は `null` です。
 
 ## 使用例
 

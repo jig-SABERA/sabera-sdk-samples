@@ -7,26 +7,23 @@ nav_order: 1
 
 # getGlassManager
 
-{: .warning }
-> このページは執筆中です。
-
 ```kotlin
-fun getGlassManager(context: Context): GlassManager
+fun getGlassManager(context: PlatformContext): GlassManager
 ```
 
 ## 概要
 
-<!-- WIP -->
+グラスの接続を管理する `GlassManager` を取得します。Android でも iOS でも、同じアプリの実行中は呼び出すたびに同じインスタンスを返します。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `context` | `Context` | <!-- WIP --> |
+| `context` | `PlatformContext` | Android ではアプリまたは Activity の `Context`。iOS では `PlatformContext` のサブクラスのインスタンス |
 
 ## 戻り値
 
-`GlassManager`
+接続を管理する `GlassManager` です。
 
 ## 使用例
 

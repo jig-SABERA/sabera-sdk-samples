@@ -71,8 +71,8 @@ SPEC = [
         "methods": [
             m(
                 "getGlassManager",
-                "fun getGlassManager(context: Context): GlassManager",
-                [("context", "Context", "Application か Activity のコンテキスト")],
+                "fun getGlassManager(context: PlatformContext): GlassManager",
+                [("context", "PlatformContext", "Android は Context、iOS は PlatformContext のサブクラス")],
                 "GlassManager",
                 summary="GlassManager を取り出す。同じコンテキストなら同じインスタンスが返る。"
                         "接続・切断はすべてここを起点にする。",
@@ -94,8 +94,8 @@ SPEC = [
               related=["showAutomaticSelectionDialog"]),
             m(
                 "externalDisplayNameChanged",
-                "val externalDisplayNameChanged: SharedFlow<String?>",
-                returns="SharedFlow<String?>",
+                "val externalDisplayNameChanged: SharedFlow<String>",
+                returns="SharedFlow<String>",
                 summary="OS の Bluetooth 設定でデバイス名が変えられたときに、新しい名前が流れる。"
                         "iOS 専用。Android では何も流れない。",
                 related=["showRenameAccessorySheetIOS"],
@@ -123,7 +123,8 @@ SPEC = [
               related=["disconnect", "showAutomaticSelectionDialog"]),
             m("disconnect", "suspend fun disconnect(glassClient: GlassClient)",
               [("glassClient", "GlassClient", "切る相手")],
-              summary="接続を切る。ペアリングの記録は残るので、次は再接続から始められる。",
+              summary="グラスとの接続を切り、前回接続したデバイスの記録を消します。"
+                      "Android では Companion Device Manager の登録も解除します。",
               related=["disconnectAndClearBond"]),
             m("pauseConnection", "suspend fun pauseConnection(glassClient: GlassClient): Boolean",
               [("glassClient", "GlassClient", "現在接続中のグラス")],
@@ -142,8 +143,9 @@ SPEC = [
                       "アプリを再起動しても一時停止中は自動でつながらない。再開には resumeConnection を呼ぶ。"),
             m("disconnectAndClearBond", "suspend fun disconnectAndClearBond(glassClient: GlassClient)",
               [("glassClient", "GlassClient", "切る相手")],
-              summary="接続を切って、OS のペアリングと保存したデバイスIDまで消す。"
-                      "次につなぐときはデバイス選択からやり直しになる。別の端末に渡すときに使う。",
+              summary="グラスとの接続を切り、前回接続したデバイスの記録を消します。"
+                      "Android ではペアリング情報と Companion Device Manager の登録も解除します。"
+                      "iOS では disconnect と同じ処理を行います。",
               related=["disconnect"]),
             m(
                 "createClientFromDeviceID",
@@ -193,8 +195,8 @@ SPEC = [
                       "送信メソッドは未接続だと黙って捨てられるので、通知の転送のように"
                       "取りこぼしたくないものはこれを見てから送る。"),
             m("deviceName", "val deviceName: String?", returns="String?"),
-            m("deviceIdentifier", "val deviceIdentifier: String?", returns="String?"),
-            m("isConnectionValid", "fun isConnectionValid(): Boolean", returns="Boolean"),
+            m("deviceIdentifier", "val deviceIdentifier: String", returns="String"),
+            m("isConnectionValid", "val isConnectionValid: Boolean", returns="Boolean"),
             m("createCommandManager", "fun createCommandManager(): CommandManager", returns="CommandManager"),
             m("micChannel", "val micChannel: StateFlow<Int?>\nfun setMicChannel(channel: Int?)",
               [("channel", "Int?")], returns="StateFlow<Int?>",
