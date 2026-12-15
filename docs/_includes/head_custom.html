@@ -6,6 +6,9 @@
 {%- endcomment -%}
 <link id="sabera-dark-scheme" rel="stylesheet" href="{{ '/assets/css/sabera-dark.css' | relative_url }}" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
+{% if site.search_enabled != false %}
+<script src="{{ '/assets/js/search-ja.js' | relative_url }}"></script>
+{% endif %}
 <script>
   // 描画が始まる前に反映しないと、保存した配色に切り替わる瞬間がちらつく
   (function () {
