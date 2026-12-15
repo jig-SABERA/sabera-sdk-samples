@@ -13,7 +13,7 @@ val homeLayout: SharedFlow<PacketCommandUtils.Response.HomeLayout>
 
 ## 概要
 
-問い合わせや配置の変更に対して、グラスから返ったホーム画面の状態を購読する。
+配置の問い合わせや変更に対して、グラスから返るホーム画面の状態を購読できます。
 
 ## 戻り値
 

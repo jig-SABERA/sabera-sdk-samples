@@ -13,7 +13,7 @@ fun enterNavigationPage()
 
 ## 概要
 
-ナビページを開く。案内内容は sendNaviStatus と sendNavi で送る。
+ナビ画面を開きます。案内内容は `sendNaviStatus()` と `sendNavi()` で送ります。
 
 ## 戻り値
 

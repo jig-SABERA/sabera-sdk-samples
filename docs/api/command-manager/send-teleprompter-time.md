@@ -13,7 +13,7 @@ fun sendTeleprompterTime(time: String)
 
 ## 概要
 
-再生開始からの経過時間を送る。
+再生開始からの経過時間を送ります。
 
 ## 引数
 

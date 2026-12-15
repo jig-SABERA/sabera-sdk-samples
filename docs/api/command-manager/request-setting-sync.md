@@ -13,7 +13,7 @@ fun requestSettingSync()
 
 ## 概要
 
-全設定値の送信をグラスに要求する。応答は parseResponse で受ける。
+全設定値を送るようグラスに要求します。応答は `parseResponse()` で受け取れます。
 
 ## 戻り値
 

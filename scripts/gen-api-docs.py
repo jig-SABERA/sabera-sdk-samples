@@ -102,19 +102,18 @@ SPEC = [
             ),
             m(
                 "showAutomaticSelectionDialog",
-                "suspend fun showAutomaticSelectionDialog(context: Context): GlassClient?\n"
+                "suspend fun showAutomaticSelectionDialog(context: PlatformContext): GlassClient?\n"
                 "suspend fun showAutomaticSelectionDialog(\n"
-                "    context: Context,\n"
+                "    context: PlatformContext,\n"
                 "    beforeConnect: suspend () -> Boolean,\n"
                 "): GlassClient?",
-                [("context", "Context", "Android は Activity、iOS は Unit"),
+                [("context", "PlatformContext", "Android は Activity、iOS は PlatformContext のサブクラス"),
                  ("beforeConnect", "suspend () -> Boolean", "iOS の接続開始前に呼ばれる。false を返すと接続せず null を返す。Android では呼ばれない")],
                 "GlassClient?",
                 ["connect", "createClientFromDeviceID"],
-                summary="OS のデバイス選択UIを出して、ユーザーが選んだグラスを返す。"
-                        "選ばれなかった・キャンセルされたときは null。Android は返された相手に connect を呼ぶ。"
-                        "iOS は内部で接続を開始するため、connectedDevice で接続完了を受け取る。"
-                        "1.1.2 で追加した beforeConnect は iOS 専用で、接続前に確認処理を挟める。",
+                summary="OS のデバイス選択画面を開き、選んだグラスを返します。選ばれなかった場合は null を返します。"
+                        "Android は SdkActivityHost に選択を任せ、iOS は SDK 内部で接続を開始します。"
+                        "接続完了は connectedDevice で確認できます。beforeConnect は iOS の接続前に呼ばれます。",
             ),
             m("connect", "suspend fun connect(glassClient: GlassClient)",
               [("glassClient", "GlassClient", "showAutomaticSelectionDialog や lastConnectedDevice で得た相手")],

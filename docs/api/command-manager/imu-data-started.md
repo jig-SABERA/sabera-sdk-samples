@@ -13,7 +13,7 @@ val imuDataStarted: StateFlow<Boolean>
 
 ## 概要
 
-6DoF が流れている間 true。開始・停止の応答で切り替わる。
+6DoF のデータ送信が有効な間は `true` です。グラスからの開始・停止の応答で値が切り替わります。
 
 ## 戻り値
 

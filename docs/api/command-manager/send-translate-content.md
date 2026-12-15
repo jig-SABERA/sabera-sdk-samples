@@ -13,7 +13,7 @@ fun sendTranslateContent(content: String)
 
 ## 概要
 
-翻訳ページに訳文を送る。enterTranslatePage で開いてから呼ぶ。送るたび表示は置き換わる。消すときは clearInscriptionText を使う。
+`enterTranslatePage()` で翻訳画面を開いてから、訳文を送ります。送るたびに表示が置き換わります。表示を消すときは `clearInscriptionText()` を使います。
 
 ## 引数
 

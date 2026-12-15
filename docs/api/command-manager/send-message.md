@@ -13,10 +13,10 @@ fun sendMessage(name: String, title: String, time: Long, text: String)
 
 ## 概要
 
-スマホに届いた通知をグラスに転送する。件数の表示は syncNotificationCount が別にある。
+スマートフォンに届いた通知をグラスに転送します。通知件数は `syncNotificationCount()` で送ります。
 
-`time` は **epoch 秒** で渡す。`System.currentTimeMillis()` の値をそのまま渡すとグラスの時刻表示が壊れる（1000 で割る）。
-見出しに表示されるのは `title`。`name` はアプリ名として扱われ、見出しには出ない。
+`time` は Unix 時刻を秒で渡してください。`System.currentTimeMillis()` を使う場合は1000で割ってから渡します。
+通知の見出しには `title` が表示されます。`name` はアプリ名として扱います。
 
 ## 引数
 

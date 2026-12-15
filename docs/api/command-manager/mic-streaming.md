@@ -13,7 +13,7 @@ val micStreaming: StateFlow<Boolean>
 
 ## 概要
 
-マイクが流れている間 true。
+マイクの音声を配信している間は `true` です。
 
 ## 戻り値
 

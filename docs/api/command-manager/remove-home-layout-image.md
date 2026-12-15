@@ -13,7 +13,7 @@ fun removeHomeLayoutImage(id: Int)
 
 ## 概要
 
-ホーム画面から指定した画像を消す。
+指定した画像をホーム画面から消します。
 
 ## 引数
 

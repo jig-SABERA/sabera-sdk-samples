@@ -5,7 +5,7 @@ nav_order: 9
 
 # ドキュメントの作り方
 
-このサイトの構成と、ページを増やすときの手順。
+このサイトにページを追加するときは、以下のファイルを使います。
 
 ## 置き場所
 
@@ -14,69 +14,77 @@ nav_order: 9
 | `docs/_config.yml` | Jekyll の設定 |
 | `docs/Gemfile` | Jekyll とテーマ（just-the-docs）の固定 |
 | `docs/index.md` / `getting-started.md` | トップと入門 |
-| `docs/bluetooth-commands.md` | Bluetoothコマンド一覧と共通パケット形式 |
-| `docs/bluetooth-commands/**` | コマンドごとのbyte配置。SDKの生成・受信処理と照合して手で更新 |
-| `docs/pages/**` | グラスの画面ごとの使い方。手で書く |
+| `docs/bluetooth-commands.md` | Bluetooth コマンド一覧と共通パケット形式 |
+| `docs/bluetooth-commands/**` | コマンドごとのバイト配置。SDK の生成・受信処理と照合して編集します。 |
+| `docs/pages/**` | グラスの画面ごとの使い方 |
 | `docs/guides/**` | アプリ開発で使う手順 |
-| `docs/api/**` | メソッドごとのページ。`scripts/gen-api-docs.py` が雛形を作る |
+| `docs/api/**` | メソッドごとのページ。`scripts/gen-api-docs.py` が雛形を作ります。 |
 | `docs/_sass/color_schemes/` | 配色。`sabera.scss` がライト、`sabera-dark.scss` がダーク |
 | `docs/_sass/custom/custom.scss` | 前後リンクと配色切り替えボタンの見た目 |
-| `docs/_includes/` | head / ヘッダ / フッタへの差し込み |
+| `docs/_includes/` | HTML の head、ヘッダー、フッターへの追加 |
 | `scripts/gen-api-docs.py` | API ページの雛形を書き出す |
 | `scripts/sync-snippets.py` | コード例を Kotlin から `docs/api/**` と `docs/pages/**` へ写す |
-| `samples/kmp/snippets/` | コード例の出処。コンパイルと ktlint を通る |
+| `samples/kmp/snippets/` | コード例の Kotlin ソース。コンパイルと ktlint の対象です。 |
 
-PR と `main` への push で Actions がドキュメントのビルドを検証する。
+PR の作成時や更新時と `main` への push 時に、GitHub Actions がドキュメントをビルドします。
 
 ## 本文を書く
 
-`docs/api/**` の Markdown を直接編集する。`<!-- WIP -->` を消して書けばよい。
+`docs/api/**` の Markdown を直接編集してください。説明を書く箇所には `<!-- WIP -->` があります。
 
-雛形には次の3つのプレースホルダがある。
+雛形には次の3つの目印があります。
 
-- `{: .warning } > このページは執筆中です。` — 書き終えたら消す
-- `<!-- WIP -->` — 概要・引数の説明・使用例
-- `<!-- snippet: ... -->` — コード例の貼り先（後述）
+- `{: .warning } > このページは執筆中です。` はページを書き終えたら消してください。
+- `<!-- WIP -->` は概要、引数の説明、使用例に置き換えてください。
+- `<!-- snippet: ... -->` はコード例を同期する位置です。
+
+本文は「です・ます」で書きます。見出し、表の項目名、API の識別子、画面上の表示はそのまま記載します。
+
+| 表記 | 用途 |
+|---|---|
+| SABERA App SDK | SDK の正式名 |
+| SABERA グラス、グラス | 製品名と本文中での呼び方 |
+| デバイス | OS や API が識別・登録する対象 |
+| スマートフォン | グラスを操作する端末。OS や画面上の表示を説明するときは、実際の表記に従います。 |
+| Bluetooth コマンド、バイト | 本文でコマンドや長さを説明するときの表記。`Byte` や `ByteArray` はコード上の型名です。 |
 
 ## ページへのリンク
 
-Markdown のリンク先は `getting-started.md` のように `.md` で書く。GitHub 上でそのまま
-開け、公開サイトでは `jekyll-relative-links` が `.html` の URL に変換する。
+Markdown のリンク先は `getting-started.md` のように `.md` で書いてください。GitHub 上でそのまま
+開けます。公開サイトでは `jekyll-relative-links` が `.html` の URL に変換します。
 
 ## API へのリンク
 
-公開 API の名前をバッククォートで囲むだけでよい。ビルド時に該当ページへのリンクへ
-変わるので、`[...](...)` は書かない。
+公開 API の名前をバッククォートで囲むと、ビルド時に該当ページへのリンクに変わります。
 
 ```markdown
 `connectToLastDevice()` は前回接続したデバイスに接続する。
 `GlassManager` から `connectedDevice` を購読する。
 ```
 
-`foo` / `foo()` / `Type.foo(bar: Baz)` のいずれの書き方でも引ける。ただし `connected`
-のように複数の型が持つ名前は、どちらを指すか決められないため `GlassClient.connected`
-と型名から書く。
+`foo`、`foo()`、`Type.foo(bar: Baz)` のどの書き方でもリンクになります。`connected`
+のように複数の型が持つ名前は、`GlassClient.connected` のように型名を付けてください。
 
-コードブロックの中と、既にリンクになっている箇所は変換しない。
+コードブロックの中と、すでにリンクになっている箇所は変換の対象外です。
 
-仕組みは `_plugins/api_autolink.rb`。対応表の `_data/api_links.yml` は
-`scripts/gen-api-docs.py` が `SPEC` から作るので、手で編集しない。
+リンクへの変換は `_plugins/api_autolink.rb` が行います。対応表の `_data/api_links.yml` は
+`scripts/gen-api-docs.py` が `SPEC` から生成します。
 
 ## メソッドを増やす
 
-SDK に公開メソッドが増えたら `scripts/gen-api-docs.py` の `SPEC` に足して実行する。
+SDK に公開メソッドが増えたら `scripts/gen-api-docs.py` の `SPEC` に追加し、次のコマンドを実行してください。
 
 ```console
 python3 scripts/gen-api-docs.py
 ```
 
-既存ファイルは上書きしないので、書いた本文は残る。雛形そのものを変えたときだけ `--force`
-を使うが、本文を書いた後に使うと消える。書き直したいページだけ消してから実行するのが安全。
+通常は既存の本文を残します。`--force` を指定すると本文も上書きするため、
+特定のページだけ作り直すときは、対象のファイルを消してから通常どおり実行してください。
 
-`SPEC` の `m()` に `summary` を書くと、そのページは概要つきで生成され、執筆中の警告が出ない。
-引数の説明は `("名前", "型", "説明")` の3要素で書く。`note` は本文の下に出る注意書き。
+`SPEC` の `m()` に `summary` を書くと、執筆中の警告に代わって概要を表示します。
+引数の説明は `("名前", "型", "説明")` の3要素で書いてください。`note` は本文の下に表示する注意書きです。
 
-シグネチャは AAR を読んで確定させる。
+公開するシグネチャは、SDK の実装と配布物を照合して確かめます。Android では AAR の宣言を `javap` で確認できます。
 
 ```console
 # 1.1.4 の AAR を認証なしで取得する
@@ -88,10 +96,10 @@ javap -public cls/app/jigglass/glass/CommandManager.class
 
 ## コード例
 
-コード例は Markdown に直接書かない。出処は `samples/kmp/snippets` の Kotlin ソースで、
-そこは **コンパイルと ktlint が通る**。SDK の API が変われば CI が落ちる。
+コード例は `samples/kmp/snippets` の Kotlin ソースに書いてください。CI がコンパイルと ktlint を実行するため、
+SDK の API とコード例が食い違っていれば検出できます。
 
-Kotlin 側にマーカーを置く。
+Kotlin 側でコード例をマーカーで囲みます。
 
 ```kotlin
 fun teleprompter(commandManager: CommandManager) {
@@ -102,36 +110,35 @@ fun teleprompter(commandManager: CommandManager) {
 }
 ```
 
-Markdown 側の貼り先は雛形が用意している。
+Markdown 側では、雛形のマーカーに同じ ID を指定します。
 
 ```markdown
 <!-- snippet: CommandManager.sendTeleprompterContent -->
 <!-- /snippet -->
 ```
 
-写す。
+次のコマンドでコード例を同期します。
 
 ```console
 python3 scripts/sync-snippets.py
 ```
 
-マーカー間が ` ```kotlin ` ブロックに置き換わる。写す先は `docs/api/**` と `docs/pages/**`。id が一致するスニペットが無いページは
-そのまま残る。1つのスニペットを複数ページに貼りたいときは、貼り先の id を揃える。
+同期すると、`docs/api/**` と `docs/pages/**` にあるマーカーの間が Kotlin のコードブロックに置き換わります。
+同じ ID のスニペットがない箇所はそのまま残ります。複数のページで同じコード例を使うときは、同じ ID を指定してください。
 
-Jekyll の `include` を使わずページに直接書き込んでいるのは、GitHub 上で `.md` を読んだときにも
-コード例が見えるようにするため。
+GitHub 上で Markdown を開いてもコード例が見えるように、同期結果はページのファイルに書き込みます。
 
 ## 引数名の検証
 
-`javap` はバイトコードから引数名を出せない。そこで
-`samples/kmp/snippets/.../ArgumentNames.kt` で全メソッドを**名前付き引数**で1回だけ呼んでいる。
+バイトコードの読み取りだけでは引数名が分からないため、
+`samples/kmp/snippets/.../ArgumentNames.kt` で公開メソッドを名前付き引数で呼び出しています。
 
 ```kotlin
 commandManager.sendMessage(name = "app", title = "title", time = 0L, text = "text")
 ```
 
-ドキュメントの引数名が実際の宣言とずれるとコンパイルが落ちる。このファイルはドキュメントには
-写らない（`#snippet` マーカーを置いていない）。
+引数名が実際の宣言とずれるとコンパイルに失敗します。同期用の `#snippet` マーカーを置いていないため、
+このファイルは検証にだけ使います。
 
 ## ローカルで見る
 
@@ -141,11 +148,10 @@ bundle install
 bundle exec jekyll serve
 ```
 
-<http://127.0.0.1:4000/> が開く。ファイルを保存すると自動で再ビルドされるが、`_config.yml` を
-変えたときは再起動が必要。
+<http://127.0.0.1:4000/> を開いてください。ファイルを保存すると自動で再ビルドします。`_config.yml` を
+変えたときは再起動が必要です。
 
-SCSS の deprecation 警告（`@import` と `darken()`）が大量に出る。テーマ側の書き方が dart-sass の
-新しい記法に追いついていないためで、ビルドは通る。
+テーマが Sass の `@import` と `darken()` を使っているため、ビルド時に非推奨の警告が出ます。
 
 ## コード例を自分で確かめる
 
@@ -155,21 +161,20 @@ cd samples/kmp
 cd - && python3 scripts/sync-snippets.py --check
 ```
 
-CI（`.github/workflows/docs.yml`）が同じ3つを回す。`--check` は写した結果と `docs/` が
-食い違っていれば失敗する。つまり Kotlin を直して `sync-snippets.py` を忘れると落ちる。
+CI（`.github/workflows/docs.yml`）も同じ3つを実行します。`--check` は Kotlin のコード例と `docs/` に
+載っている内容が食い違っていれば失敗します。
 
 ## 配色
 
-`docs/_sass/color_schemes/` の2ファイルに、アプリと同じトークンの値を直接書いている。出処は
-Figma の `Color_App`（Light / Dark）と `Color_SABERA_Brand`。`mix()` や `lighten()` は使わず、
-どのトークン由来かを行コメントに残す。
+`docs/_sass/color_schemes/` の2ファイルには、Figma の `Color_App`（Light / Dark）と
+`Color_SABERA_Brand` の値を直接書きます。`mix()` や `lighten()` で色を変えず、元のトークン名をコメントに残してください。
 
-ダークは既定で OS 設定に追従し、ヘッダのボタンで明示指定できる（選択は `localStorage`）。
-just-the-docs は `color_scheme` をビルド時に1つしか選べないため、ダーク用の CSS を別に出力して
-`media="(prefers-color-scheme: dark)"` で切り替えている。
+既定では OS の配色設定に従います。ヘッダーのボタンで配色を選ぶと、選択を `localStorage` に保存します。
+just-the-docs の `color_scheme` はビルド時に1つだけ選べるため、ダーク配色用の CSS を別に出力し、
+`media="(prefers-color-scheme: dark)"` で切り替えます。
 
 ## 前後リンク
 
-ページ末尾の Prev / Next は `docs/_includes/footer_custom.html`。並び順は
-`docs/_includes/nav_flat.html` がサイドバーと同じ規則（`parent` / `grandparent` と `nav_order`）で
-組み立てる。Liquid に再帰がないため階層は3段までを前提にしている。
+ページ末尾の Prev / Next は `docs/_includes/footer_custom.html` が表示します。
+`docs/_includes/nav_flat.html` はサイドバーと同じく `parent`、`grandparent`、`nav_order` から並び順を決めます。
+Liquid に再帰がないため、階層は3段までです。

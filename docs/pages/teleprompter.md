@@ -6,16 +6,15 @@ nav_order: 1
 
 # テレプロンプター
 
-原稿をグラスに出して、読み上げに合わせて流す画面。
+原稿をグラスに表示し、読み上げに合わせてスクロールできます。
 
 ## 開く
 
-`enterTeleprompterPage()` を呼ぶ。開く前に送った原稿は表示されないので、必ず先に開く。
+`enterTeleprompterPage()` で画面を開いてから原稿を送ってください。
 
 ## 原稿を出す
 
-全文を渡すなら `sendTeleprompterContent()`。200バイトを超える分は SDK が分割して送る。
-`percent` つきの overload はスクロールバーの位置も一緒に送る。
+全文を渡すときは `sendTeleprompterContent()` を使います。200バイトを超える分は SDK が分割して送ります。`percent` を指定すると、スクロールバーの位置も送れます。
 
 <!-- snippet: pages.teleprompter -->
 ```kotlin
@@ -28,8 +27,7 @@ commandManager.sendTeleprompterContent("読み上げる原稿", percent = 0)
 ```
 <!-- /snippet -->
 
-`sendTeleprompterStatus()` は再生状態と表示モードをまとめて送る。別パケットに分けると
-動作が安定しないため、片方だけ変えたいときも両方渡す。
+`sendTeleprompterStatus()` は再生状態と表示モードをまとめて送ります。別のパケットに分けると動作が安定しないため、片方だけ変えるときも両方を渡してください。
 
 | status | 意味 |
 |---|---|
@@ -45,12 +43,9 @@ commandManager.sendTeleprompterContent("読み上げる原稿", percent = 0)
 
 ## 読み上げに合わせて流す
 
-文字起こしのように次の1行が決まっていく使い方では、全文を送り直さずに
-`sendTeleprompterLine()` で1行ずつ追記する。`percent` でスクロールバーを進め、
-`scrollUp = true` にすると1行上へ戻る。
+文字起こしのように1行ずつ決まる内容は、`sendTeleprompterLine()` で追記できます。`percent` でスクロールバーを進め、`scrollUp = true` にすると1行上へ戻ります。
 
-経過時間は `sendTeleprompterTime()` に `mm:ss` の5文字で渡す。短ければ先頭が0埋めされ、
-長ければ切り捨てられる。
+経過時間は `sendTeleprompterTime()` に `mm:ss` の5文字で渡します。短い場合は先頭を0で埋め、長い場合は余りを切り捨てます。
 
 <!-- snippet: pages.teleprompter-play -->
 ```kotlin
@@ -72,10 +67,9 @@ commandManager.clearInscriptionText()
 
 ## 消す・やめる
 
-`clearInscriptionText()` で表示中のテキストが消える。翻訳ページとグラス側のバッファを
-共有しているため、消去はどちらのページでも同じコマンドになる。
+`clearInscriptionText()` で表示中のテキストを消します。翻訳の画面とグラス上のバッファを共有するため、どちらの画面でも同じコマンドを使います。
 
-ページを離れるときは `enterHomePage()`。
+画面を離れるときは `enterHomePage()` を呼びます。
 
 ## 関連 API
 

@@ -13,7 +13,7 @@ val isConnectionPaused: StateFlow<Boolean>
 
 ## 概要
 
-接続を他のアプリに譲り、このアプリで再開を待っている間は true。アプリを再起動しても一時停止中は自動でつながらない。再開には `resumeConnection` を呼ぶ。
+接続を別のアプリに譲り、このアプリで再開を待っている間は `true` です。一時停止中はアプリを再起動しても自動接続しません。再開するには `resumeConnection()` を呼んでください。
 
 ## 戻り値
 

@@ -13,10 +13,10 @@ suspend fun sendHomeLayoutAnimationFrame(width: Int, height: Int, grayscale: Byt
 
 ## 概要
 
-ホーム画面にアニメーションのフレームを送り、受け取り結果を返す。
+ホーム画面にアニメーションのフレームを送り、グラスでの受け取り結果を返します。
 
 {: .note }
-> グラスが BUSY を返す間は指定間隔を空けて再送し、上限に達すると BUSY を返す。
+> グラスが `BUSY` を返す間は、指定した間隔を空けて再送します。上限に達すると `BUSY` を返します。
 
 ## 引数
 

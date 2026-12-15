@@ -13,7 +13,7 @@ fun sendAiChatText(text: String)
 
 ## 概要
 
-AI アシスタントページに本文だけを送る。どちらの吹き出しに出すかも指定できる sendAiChatSenderText の方が確実。
+AI アシスタントの画面に本文を送ります。質問と回答のどちらの吹き出しに表示するか指定したいときは `sendAiChatSenderText()` を使ってください。
 
 ## 引数
 

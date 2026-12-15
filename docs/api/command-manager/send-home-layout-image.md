@@ -13,10 +13,10 @@ fun sendHomeLayoutImage(id: Int, x: Int, y: Int, width: Int, height: Int, graysc
 
 ## 概要
 
-ホーム画面の要素の背面に画像を表示する。同じ ID の画像は差し替わる。
+ホーム画面の要素の背面に画像を表示します。同じ ID の画像は置き換わります。
 
 {: .note }
-> 画像は再起動や BLE の再接続で消える。
+> 画像は再起動や BLE の再接続で消えます。
 
 ## 引数
 

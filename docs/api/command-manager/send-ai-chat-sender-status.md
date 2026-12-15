@@ -17,7 +17,7 @@ fun sendAiChatSenderStatus(
 
 ## 概要
 
-吹き出しの主体と生成状態をまとめて送る。回答を流し始める前に `AI` と `GENERATING` を送る。
+吹き出しの話し手と生成状態をまとめて送ります。回答を送り始める前に `AI` と `GENERATING` を指定してください。
 
 ## 引数
 

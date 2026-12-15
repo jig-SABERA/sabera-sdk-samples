@@ -13,7 +13,7 @@ suspend fun sendCommandAndAwaitWrite(command: ByteArray): Boolean
 
 ## 概要
 
-SDK のクライアントでは送信キューの順番を待ち、BLE の書き込み結果を返す。
+SDK のクライアントでは送信キューの順番を待ち、BLE の書き込み結果を返します。
 
 ## 引数
 

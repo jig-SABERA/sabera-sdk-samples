@@ -13,7 +13,7 @@ fun enterAiChatPage()
 
 ## 概要
 
-AI アシスタントページを開く。吹き出しは sendAiChatSenderText で送る。本文のフォントが言語で変わるため、開く前に sendAiChatLanguage を送っておく。
+AI アシスタントの画面を開きます。本文のフォントは言語で変わるため、画面を開く前に `sendAiChatLanguage()` を呼んでください。吹き出しは `sendAiChatSenderText()` で送ります。
 
 ## 戻り値
 

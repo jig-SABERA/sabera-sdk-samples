@@ -13,12 +13,12 @@ fun startMicStreaming()
 
 ## 概要
 
-マイクを開いて、届いた音声をデコードしながら micAudio に流す。すでに流れているときは開き直す。生の Opus を自分で扱いたい場合は openGlassMic と GlassClient.addAudioDataEventListener を使う。
+グラスのマイクを開き、音声をデコードして `micAudio` に渡します。すでに配信している場合はマイクを開き直します。Opus をアプリで処理する場合は `openGlassMic()` と `GlassClient.addAudioDataEventListener` を使います。
 
-止めるまでグラスのマイクは開いたままになる。使い終わったら stopMicStreaming を呼ぶ。
+止めるまでグラスのマイクは開いたままです。使い終わったら `stopMicStreaming()` を呼んでください。
 
 {: .warning }
-> iOS は `SaberaIOS` product をリンクし、起動時に `SaberaIOS.initialize(productImage:)` を呼ぶ。音声デコーダもこの初期化で設定される。
+> iOS では製品 `SaberaIOS` をリンクし、起動時に `SaberaIOS.initialize(productImage:)` を呼んでください。音声デコーダもこの初期化で設定します。
 
 ## 戻り値
 

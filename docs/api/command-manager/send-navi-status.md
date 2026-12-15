@@ -13,7 +13,7 @@ fun sendNaviStatus(status: CommandManager.NaviStatus)
 
 ## 概要
 
-ナビの状態を送る。sendNavi で送った案内は `START` のときだけ表示される。`READY` は案内前の待機画面、`ARRIVED` は到着画面になる。
+ナビの状態を送ります。`sendNavi()` で送った案内は `START` のときだけ表示します。`READY` で案内前の待機画面、`ARRIVED` で到着画面に切り替わります。
 
 ## 引数
 

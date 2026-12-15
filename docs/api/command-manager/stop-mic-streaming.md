@@ -13,7 +13,7 @@ fun stopMicStreaming()
 
 ## 概要
 
-マイクを閉じて micAudio を止める。デコーダも解放する。
+マイクを閉じて `micAudio` の配信を止め、デコーダを解放します。
 
 ## 戻り値
 

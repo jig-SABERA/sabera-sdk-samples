@@ -13,10 +13,10 @@ val isConnecting: StateFlow<Boolean>
 
 ## 概要
 
-接続を試している間 true、試行が終わると false。接続済みかどうかは connectedDevice で確認する。Android では接続処理と有限回の再接続ループを含み、ループ終了後の端末検出待ちは含まない。iOS では接続処理とリンク切断後の OS による再接続待ちを含む。
+接続を試している間は `true`、試行が終わると `false` です。接続済みかどうかは `connectedDevice` で確認できます。Android では接続処理と再接続の試行中が `true` です。試行回数を使い切り、グラスの検出を待っている間は `false` です。iOS では接続処理中と、リンク切断後に OS が再接続を待っている間が `true` です。
 
 {: .note }
-> SDK 1.1.2 以降。
+> SDK 1.1.2 以降で使えます。
 
 ## 戻り値
 

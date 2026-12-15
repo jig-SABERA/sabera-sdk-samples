@@ -5,35 +5,27 @@ nav_order: 8
 
 # サードパーティ表記
 
-SDK の配布物に含まれる第三者のソフトウェアと、アプリ側に及ぶ表記義務。
+SDK の配布物に含まれる第三者のソフトウェアと、アプリへのライセンス表記について説明します。
 
 ## Opus (libopus)
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.4 |
+| バージョン | 1.5.2（SDK 1.2.1） |
 | ライセンス | BSD 3-Clause |
-| 配布物 | Android 版（`sabera-app-core-android` の aar） |
-| 実体 | aar 内の `jni/{arm64-v8a,armeabi-v7a}/libopus.so` と、JNI ラッパーの `libopusdecoder.so` |
+| 配布物 | Android 版（`sabera-app-core-android` の AAR） |
+| 格納先 | AAR 内の `jni/{arm64-v8a,armeabi-v7a}/libopusdecoder.so`。libopus はこの JNI ラッパーに静的に組み込まれています。 |
 
-グラスのマイク音声は Opus で流れてくるため、`startMicStreaming()` で受け取る PCM への
-デコードに libopus を使っている。マイクを使わないアプリでも、aar に入っているので
-再配布物には含まれる。
+SDK はグラスから届く Opus 音声を libopus で PCM に変換し、`startMicStreaming()` で受け取れるようにします。
+アプリでマイクを使わない場合も、AAR を組み込んだ配布物には libopus が含まれます。
 
 ### アプリ側でやること
 
-BSD 3-Clause はバイナリでの再配布に対して、**著作権表示・条件文・免責を配布物に付随する
-文書等で再現すること**を求める。ソースの公開は求めない。
+BSD 3-Clause は、バイナリを再配布する際に、著作権表示・条件文・免責を配布物に付属する文書などに掲載することを求めます。ソースコードの公開は不要です。
 
-SDK を組み込んだアプリを配布するときは、下の全文をアプリのライセンス画面や
-それに準じる場所に載せる。Android の場合、`libopus.so` は Gradle の依存ではなく aar 同梱の
-バイナリなので、**AboutLibraries のような依存から一覧を作るツールでは拾われない**。
-手で足す必要がある。
+SDK を組み込んだアプリを配布するときは、以下の全文をアプリのライセンス画面などに載せてください。Android の libopus は AAR 内のバイナリに組み込まれています。AboutLibraries などが Gradle の依存関係から作成する一覧には、手動で追加してください。
 
-aar の `META-INF/third-party-notices/opus-LICENSE.txt` にも同じ全文が入って
-いるので、そこから読み出してもよい。
-
-特許はロイヤリティフリーで許諾されている（[opus-codec.org/license](https://opus-codec.org/license/)）。
+特許はロイヤリティフリーで許諾されています。[Opus のライセンス](https://opus-codec.org/license/)
 
 ### 全文
 

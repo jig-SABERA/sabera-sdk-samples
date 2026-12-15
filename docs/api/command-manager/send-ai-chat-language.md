@@ -13,7 +13,7 @@ fun sendAiChatLanguage(languageCode: String)
 
 ## 概要
 
-AI チャットの表示言語を通知する。グラス側の本文フォントの選択に使われ、画面遷移は起こさない。フォントを先に確定させるため enterAiChatPage の前に送る。
+AI アシスタントの本文フォントをグラスが選ぶための言語を指定します。画面は切り替わりません。先にフォントが決まるよう、`enterAiChatPage()` の前に呼んでください。
 
 ## 引数
 

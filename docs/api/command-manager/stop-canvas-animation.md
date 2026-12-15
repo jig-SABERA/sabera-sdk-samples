@@ -13,7 +13,7 @@ fun stopCanvasAnimation()
 
 ## 概要
 
-流すのをやめる。リングは解放され、sendCanvasImage の画像が再び使える。
+アニメーションの再生を停止し、リングバッファを解放します。`sendCanvasImage()` を使って再び画像を表示できます。
 
 ## 戻り値
 

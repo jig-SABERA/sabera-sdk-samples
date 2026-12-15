@@ -13,10 +13,10 @@ suspend fun pauseConnection(glassClient: GlassClient): Boolean
 
 ## 概要
 
-端末登録とペアリング情報を残したまま、このアプリの接続を手放す。引数のグラスが現在の接続先でなければ false を返す。
+デバイスの登録とペアリング情報を残したまま、このアプリからグラスへの接続を一時停止します。引数のグラスが現在の接続先でなければ `false` を返します。
 
 {: .note }
-> ファームウェアの更新中は呼ばない。
+> ファームウェアの更新中は呼ばないでください。
 
 ## 引数
 
@@ -38,6 +38,6 @@ val paused = manager.pauseConnection(glassClient = client)
 
 ## 関連
 
-- [SDKアプリから公式アプリへ接続を切り替える](../../guides/connection-handoff.md)
+- [SDK アプリから公式アプリへ接続を切り替える](../../guides/connection-handoff.md)
 - [resumeConnection](resume-connection.md)
 - [isConnectionPaused](is-connection-paused.md)

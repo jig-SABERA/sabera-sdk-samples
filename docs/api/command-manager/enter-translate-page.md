@@ -13,7 +13,7 @@ fun enterTranslatePage()
 
 ## 概要
 
-翻訳ページを開く。開いたあとに sendTranslateLanguage で言語ペアを送り、sendTranslateContent で本文を送る、の順で使う。
+翻訳の画面を開きます。画面を開いたら、`sendTranslateLanguage()` で言語ペアを送り、`sendTranslateContent()` で本文を送ります。
 
 ## 戻り値
 

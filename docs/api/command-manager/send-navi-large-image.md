@@ -13,7 +13,7 @@ fun sendNaviLargeImage(width: Int, height: Int, grayscale: ByteArray)
 
 ## 概要
 
-ナビ画面に全体ルートの地図画像を送る。sendNavi に載せる地図より大きいサイズを扱える。
+ナビ画面に全体ルートの地図画像を送ります。`sendNavi()` で送る地図より大きい画像を扱えます。
 
 ## 引数
 

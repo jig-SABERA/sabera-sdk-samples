@@ -22,7 +22,7 @@ fun sendNavi(
 
 ## 概要
 
-ナビの案内情報を送る。事前に sendNaviStatus で `START` にしておく。地図画像は sendImage と同じく1画素1バイト・左上から行優先のグレースケールで、3bitへの量子化とRLE圧縮は SDK が行う。
+ナビの案内情報を送ります。先に `sendNaviStatus()` に `START` を渡してください。地図画像は `sendImage()` と同じく、1画素1バイトで左上から行優先に並べたグレースケールです。SDK が 3 ビットへの量子化と RLE 圧縮を行います。
 
 ## 引数
 
