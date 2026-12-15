@@ -13,16 +13,16 @@ suspend fun pauseConnection(glassClient: GlassClient): Boolean
 
 ## 概要
 
-デバイスの登録とペアリング情報を保ち、接続を別のアプリへ譲るときに使います。
+グラスとの接続を一時停止し、別のアプリに譲るときに使います。
 
 {: .note }
-> ファームウェアの更新中は呼ばないでください。
+> 前回の接続先の記録、OS の登録、ペアリング情報は保持します。ファームウェアの更新中は呼ばないでください。
 
 ## 引数
 
 | 名前 | 型 | 説明 |
 |---|---|---|
-| `glassClient` | `GlassClient` | 現在接続中のグラス |
+| `glassClient` | `GlassClient` | `connectedDevice` から取得した、現在接続中のクライアント |
 
 ## 戻り値
 

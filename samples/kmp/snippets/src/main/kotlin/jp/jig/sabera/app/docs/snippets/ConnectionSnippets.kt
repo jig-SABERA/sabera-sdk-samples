@@ -125,7 +125,6 @@ internal object ConnectionSnippets {
 
     suspend fun forget(manager: GlassManager, client: GlassClient) {
         // #snippet GlassManager.disconnectAndClearBond
-        // ペアリング情報も消すため、次回はデバイス選択からやり直しになる
         manager.disconnectAndClearBond(client)
         // #endsnippet
     }

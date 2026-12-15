@@ -112,14 +112,14 @@ SPEC = [
               related=["disconnect", "showAutomaticSelectionDialog"]),
             m("disconnect", "suspend fun disconnect(glassClient: GlassClient)",
               [("glassClient", "GlassClient", "切る相手")],
-              summary="グラスとの接続を切り、前回接続したデバイスの記録を消します。"
-                      "Android では Companion Device Manager の登録も解除します。",
+              summary="指定したグラスとの接続を終了し、前回の接続先を記録から外すときに使います。",
+              note="Android では、このアプリの Companion Device Manager の全登録の解除を試みます。登録を残して接続を他のアプリに譲る場合は `pauseConnection()` を使ってください。",
               related=["disconnectAndClearBond"]),
             m("pauseConnection", "suspend fun pauseConnection(glassClient: GlassClient): Boolean",
-              [("glassClient", "GlassClient", "現在接続中のグラス")],
+              [("glassClient", "GlassClient", "`connectedDevice` から取得した、現在接続中のクライアント")],
               "Boolean", ["resumeConnection", "isConnectionPaused"],
-              summary="デバイスの登録とペアリング情報を保ち、接続を別のアプリへ譲るときに使います。",
-              note="ファームウェアの更新中は呼ばない。"),
+              summary="グラスとの接続を一時停止し、別のアプリに譲るときに使います。",
+              note="前回の接続先の記録、OS の登録、ペアリング情報は保持します。ファームウェアの更新中は呼ばないでください。"),
             m("resumeConnection", "suspend fun resumeConnection(): Boolean", returns="Boolean",
               related=["pauseConnection", "isConnectionPaused", "connectedDevice"],
               summary="一時停止したグラスとの接続を再開するときに使います。接続できなければ一時停止が続き、再開を試し直せます。"),
@@ -128,9 +128,8 @@ SPEC = [
               summary="接続を別のアプリに譲ったあとの状態を監視できます。一時停止中はアプリを再起動しても自動接続しません。再開するには `resumeConnection()` を呼んでください。"),
             m("disconnectAndClearBond", "suspend fun disconnectAndClearBond(glassClient: GlassClient)",
               [("glassClient", "GlassClient", "切る相手")],
-              summary="グラスとの接続を切り、前回接続したデバイスの記録を消します。"
-                      "Android ではペアリング情報と Companion Device Manager の登録も解除します。"
-                      "iOS では disconnect と同じ処理を行います。",
+              summary="Android でグラスとの接続を終了し、指定したグラスの Bluetooth ペアリング情報の削除を試みるときに使います。",
+              note="Android での接続先の記録と Companion Device Manager の登録は `disconnect()` と同様に扱います。iOS での動作は `disconnect()` と同じです。iOS のアクセサリ登録を解除する場合は `showDisconnectSheetIOS()` を使ってください。",
               related=["disconnect"]),
             m(
                 "createClientFromDeviceID",
@@ -152,7 +151,8 @@ SPEC = [
                       "自前で選択画面を出すとき以外は触らなくてよい。",
               related=["BleDeviceSelector.onActivityResult"]),
             m("showDisconnectSheetIOS", "suspend fun showDisconnectSheetIOS(): Boolean", returns="Boolean",
-              summary="iOS のシステム画面でグラスのアクセサリ登録を削除します。",
+              summary="iOS で、このアプリのアクセサリ登録からグラスを取り除くときに使います。",
+              note="`SaberaIOS.initialize(productImage:)` で初期化してから呼んでください。登録が複数ある場合は先頭の1件が対象です。",
               related=["disconnectAndClearBond"]),
             m("showRenameAccessorySheetIOS", "suspend fun showRenameAccessorySheetIOS(): Boolean", returns="Boolean",
               summary="iOS 専用。OS のリネームシートを出す。名前が確定されれば true。"

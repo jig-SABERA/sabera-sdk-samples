@@ -13,7 +13,10 @@ suspend fun disconnect(glassClient: GlassClient)
 
 ## 概要
 
-指定したグラスとの接続を切り、前回接続したデバイスの記録を消します。Android では Companion Device Manager の登録も解除します。登録を保ったまま接続を他のアプリに譲る場合は `pauseConnection()` を使います。
+指定したグラスとの接続を終了し、前回の接続先を記録から外すときに使います。
+
+{: .note }
+> Android では、このアプリの Companion Device Manager の全登録の解除を試みます。登録を残して接続を他のアプリに譲る場合は `pauseConnection()` を使ってください。
 
 ## 引数
 
