@@ -11,7 +11,7 @@ SDK の配布物に含まれる第三者のソフトウェアと、アプリへ�
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.5.2（SDK 1.2.1） |
+| バージョン | 1.5.2（SDK 1.3.0） |
 | ライセンス | BSD 3-Clause |
 | 配布物 | Android 版（`sabera-app-core-android` の AAR） |
 | 格納先 | AAR 内の `jni/{arm64-v8a,armeabi-v7a}/libopusdecoder.so`。libopus はこの JNI ラッパーに静的に組み込まれています。 |

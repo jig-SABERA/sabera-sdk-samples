@@ -91,8 +91,8 @@ python3 scripts/gen-api-docs.py
 公開するシグネチャは、SDK の実装と配布物を照合して確かめます。Android では AAR の宣言を `javap` で確認できます。
 
 ```console
-# SDK 1.2.1 の Android 向け AAR を取得する
-sdk_version=1.2.1
+# SDK 1.3.0 の Android 向け AAR を取得する
+sdk_version=1.3.0
 curl -fsSL -o core.aar \
   "https://sdk.sabera.glass/maven/jp/jig/sabera/app/sdk/sabera-app-core-android/${sdk_version}/sabera-app-core-android-${sdk_version}.aar"
 unzip -p core.aar classes.jar > classes.jar
