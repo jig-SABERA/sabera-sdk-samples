@@ -5,12 +5,23 @@ import android.content.Intent
 import android.util.Log
 import app.jigglass.glass.GlassClient
 import app.jigglass.glass.GlassManager
+import app.jigglass.glass.GlassesSDK
+import app.jigglass.glass.captureScreenshot
 import app.jigglass.glass.getGlassManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /** 接続と切断に関するコード例。 */
 internal object ConnectionSnippets {
+
+    // #snippet GlassClient.captureScreenshot
+    fun configureScreenCapture() {
+        GlassesSDK.setProd(false)
+        GlassesSDK.setSubscribeDeviceLogOnConnect(true)
+    }
+
+    suspend fun captureScreen(client: GlassClient): ByteArray? = client.captureScreenshot()
+    // #endsnippet
 
     fun obtainManager(context: Context): GlassManager {
         // #snippet getGlassManager
