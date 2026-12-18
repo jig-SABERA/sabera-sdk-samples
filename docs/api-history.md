@@ -7,6 +7,13 @@ nav_order: 6
 
 Android と iOS 向けの SDK の更新内容を記録しています。
 
+## 1.3.0
+
+- グラスのホーム画面の配置を読み込んでいる間も、状態やジェスチャーの通知を受け取れるようになりました。
+- 以前の接続のサービス再検出が現在の接続のマイクを止める問題と、iOS が登録済みの別のアクセサリをグラスとして扱う問題を修正しました。
+- Apple に配布する `PacketCommandUtils.GlassDiagSnapshot` に `lastDisconnectRssi` と `lastDisconnectChannelCount` を追加しました。従来の6引数の初期化とコピーも使えます。KMP の iOS ターゲットは Kotlin 2.5.0 でビルドしてください。
+- Kotlin で `snapshot::copy` の引数の数が文脈から決まらない場合は、6引数または8引数の関数型を明示してください。
+
 ## 1.2.1
 
 - Android と iOS で、グラスの接続を別のアプリに譲り、元のアプリで再開できます。`GlassManager.pauseConnection` は端末登録とペアリング情報を残します。一時停止中はアプリを再起動しても自動ではつながりません。一時停止中は `GlassManager.resumeConnection` で再開し、接続できたかどうかを `GlassManager.connectedDevice` で確認してください。ファームウェアの更新中は一時停止を使わないでください。
