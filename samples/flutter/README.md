@@ -22,7 +22,7 @@ flutter run -d <AndroidのデバイスID>
 ## iOS
 
 Xcode 26 系、iOS 18.2 以上が必要。シミュレータは Apple Silicon Mac のみ対応する。
-ルートの `Package.swift` を相対参照し、公開 SDK 1.3.0 の `SaberaIOS` product
+ルートの `Package.swift` を相対参照し、公開 SDK 1.3.1 の `SaberaIOS` product
 （SaberaAppSDK・SaberaIOSBridge・OggOpus）を取得する。KMP サンプルのビルドやローカル SDK ソースは不要。
 
 SwiftPM の XCFramework も認証なしで取得できる。

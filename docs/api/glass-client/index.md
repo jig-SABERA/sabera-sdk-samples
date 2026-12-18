@@ -23,3 +23,4 @@ has_children: true
 | [cancelPendingPackets](cancel-pending-packets.md) | `suspend fun cancelPendingPackets()` |
 | [reboot](reboot.md) | `suspend fun reboot()` |
 | [sendCommandAndAwaitWrite](send-command-and-await-write.md) | `suspend fun sendCommandAndAwaitWrite(command: ByteArray): Boolean` |
+| [captureScreenshot](capture-screenshot.md) | `suspend fun GlassClient.captureScreenshot(): ByteArray?` |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """docs/api 配下の API リファレンス雛形を生成する。
 
-シグネチャは SDK 1.3.0 の公開 API に合わせたもの。
+シグネチャは SDK 1.3.1 の公開 API に合わせたもの。
 SDK のバージョンを上げてメソッドが増減したら SPEC を更新して再実行する。
 
 既存ファイルは上書きしない（人間が書いた本文を守るため）。--force で上書き。
@@ -195,6 +195,8 @@ SPEC = [
               [("command", "ByteArray", "送るコマンド")], returns="Boolean",
               summary="SDK のクライアントでは送信キューの順番を待ち、BLE の書き込み結果を返す。",
               related=["sendCommand"]),
+            m("captureScreenshot", "suspend fun GlassClient.captureScreenshot(): ByteArray?",
+              returns="ByteArray?", summary="対応する開発ファームウェアのグラスから表示画面を取得します。"),
         ],
     },
     {

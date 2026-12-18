@@ -17,15 +17,15 @@ maven("https://sdk.sabera.glass/maven")
 ```
 
 アプリの `build.gradle.kts` に依存関係を追加してください。Android は `compileSdk` 37 以上が必要です。
-SDK 1.3.0 の Android 成果物は Kotlin メタデータ 2.5.0 を含みます。Kotlin 2.3.10 では読み込めず、Android サンプルは Kotlin 2.4.20 でビルドを確認しています。
+SDK 1.3.1 の Android 成果物は Kotlin メタデータ 2.5.0 を含みます。Kotlin 2.3.10 では読み込めず、Android サンプルは Kotlin 2.4.20 でビルドを確認しています。
 
 ```kotlin
-implementation("jp.jig.sabera.app.sdk:sabera-app-core:1.3.0")
+implementation("jp.jig.sabera.app.sdk:sabera-app-core:1.3.1")
 ```
 
 SDK 利用規約の Gradle プラグインを使う場合は、`pluginManagement.repositories` にも同じ Maven リポジトリを追加してください。
 iOS では Xcode の「Add Package Dependencies」に `https://github.com/jig-SABERA/sabera-sdk-samples` を入力し、
-バージョン `1.3.0` と製品 `SaberaIOS` を選んでください。XCFramework も認証なしで取得できます。
+バージョン `1.3.1` と製品 `SaberaIOS` を選んでください。XCFramework も認証なしで取得できます。
 
 KMP の iOS ターゲットで使う場合は Kotlin 2.5.0 に更新してください。
 
@@ -135,6 +135,7 @@ class MainActivity : AppCompatActivity() {
 | SDK アプリから公式アプリへ接続を切り替える | [SDK アプリから公式アプリへ接続を切り替える](guides/connection-handoff.md) |
 | 既存のページを開く     | [ページごとの使い方](pages/)                                      |
 | 画像を表示する         | [画像表示](pages/image.md)                                      |
+| グラスに表示された画面を取得する | [captureScreenshot](api/glass-client/capture-screenshot.md) |
 | UIを自由に配置する     | [自由配置キャンバス](pages/canvas.md)                           |
 | ジェスチャーを受け取る | [gestureEvents](api/command-manager/gesture-events.md)          |
 | マイクを使う           | [startMicStreaming](api/command-manager/start-mic-streaming.md) |
